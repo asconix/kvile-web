@@ -1,203 +1,619 @@
 [
  {
+  "app": "alacritty",
+  "variant": "dag",
+  "n": 1,
+  "file": "alacritty-dag-01",
+  "w": 1920,
+  "h": 1496,
+  "tw": 1000,
+  "th": 779,
+  "caption": "Shell session: ls, git status and git log"
+ },
+ {
+  "app": "alacritty",
+  "variant": "dag",
+  "n": 2,
+  "file": "alacritty-dag-02",
+  "w": 1920,
+  "h": 1496,
+  "tw": 1000,
+  "th": 779,
+  "caption": "Git history with decorations"
+ },
+ {
+  "app": "alacritty",
+  "variant": "kontrast",
+  "n": 1,
+  "file": "alacritty-kontrast-01",
+  "w": 1922,
+  "h": 1510,
+  "tw": 1000,
+  "th": 786,
+  "caption": "Shell session: ls, git status and git log"
+ },
+ {
+  "app": "alacritty",
+  "variant": "kontrast",
+  "n": 2,
+  "file": "alacritty-kontrast-02",
+  "w": 1920,
+  "h": 1496,
+  "tw": 1000,
+  "th": 779,
+  "caption": "Git history with decorations"
+ },
+ {
+  "app": "alacritty",
+  "variant": "natt",
+  "n": 1,
+  "file": "alacritty-natt-01",
+  "w": 1920,
+  "h": 1496,
+  "tw": 1000,
+  "th": 779,
+  "caption": "Shell session: ls, git status and git log"
+ },
+ {
+  "app": "alacritty",
+  "variant": "natt",
+  "n": 2,
+  "file": "alacritty-natt-02",
+  "w": 1920,
+  "h": 1496,
+  "tw": 1000,
+  "th": 779,
+  "caption": "Git history with decorations"
+ },
+ {
+  "app": "alacritty",
+  "variant": "skumring",
+  "n": 1,
+  "file": "alacritty-skumring-01",
+  "w": 1920,
+  "h": 1496,
+  "tw": 1000,
+  "th": 779,
+  "caption": "Shell session: ls, git status and git log"
+ },
+ {
+  "app": "alacritty",
+  "variant": "skumring",
+  "n": 2,
+  "file": "alacritty-skumring-02",
+  "w": 1920,
+  "h": 1496,
+  "tw": 1000,
+  "th": 779,
+  "caption": "Git history with decorations"
+ },
+ {
   "app": "bat",
   "variant": "dag",
   "n": 1,
   "file": "bat-dag-01",
-  "w": 1804,
-  "h": 1257,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 697
+  "th": 755,
+  "caption": "Kitty (Kvile Dag) \u00b7 bat showing Rust file"
  },
  {
   "app": "bat",
   "variant": "dag",
   "n": 2,
   "file": "bat-dag-02",
-  "w": 1804,
-  "h": 1257,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 697
- },
- {
-  "app": "bat",
-  "variant": "dag",
-  "n": 3,
-  "file": "bat-dag-03",
-  "w": 1804,
-  "h": 1257,
-  "tw": 1000,
-  "th": 697
+  "th": 755,
+  "caption": "Kitty (Kvile Dag) \u00b7 bat showing TypeScript file"
  },
  {
   "app": "bat",
   "variant": "kontrast",
   "n": 1,
   "file": "bat-kontrast-01",
-  "w": 1804,
-  "h": 1257,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 697
+  "th": 755,
+  "caption": "Kitty (Kvile Kontrast) \u00b7 bat showing Rust file"
  },
  {
   "app": "bat",
   "variant": "kontrast",
   "n": 2,
   "file": "bat-kontrast-02",
-  "w": 1804,
-  "h": 1257,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 697
- },
- {
-  "app": "bat",
-  "variant": "kontrast",
-  "n": 3,
-  "file": "bat-kontrast-03",
-  "w": 1804,
-  "h": 1257,
-  "tw": 1000,
-  "th": 697
+  "th": 755,
+  "caption": "Kitty (Kvile Kontrast) \u00b7 bat showing TypeScript file"
  },
  {
   "app": "bat",
   "variant": "natt",
   "n": 1,
   "file": "bat-natt-01",
-  "w": 1804,
-  "h": 1257,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 697
+  "th": 755,
+  "caption": "Kitty (Kvile Natt) \u00b7 bat showing Rust file"
  },
  {
   "app": "bat",
   "variant": "natt",
   "n": 2,
   "file": "bat-natt-02",
-  "w": 1804,
-  "h": 1257,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 697
- },
- {
-  "app": "bat",
-  "variant": "natt",
-  "n": 3,
-  "file": "bat-natt-03",
-  "w": 1804,
-  "h": 1257,
-  "tw": 1000,
-  "th": 697
+  "th": 755,
+  "caption": "Kitty (Kvile Natt) \u00b7 bat showing TypeScript file"
  },
  {
   "app": "bat",
   "variant": "skumring",
   "n": 1,
   "file": "bat-skumring-01",
-  "w": 1804,
-  "h": 1257,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 697
+  "th": 755,
+  "caption": "Kitty (Kvile Skumring) \u00b7 bat showing Rust file"
  },
  {
   "app": "bat",
   "variant": "skumring",
   "n": 2,
   "file": "bat-skumring-02",
-  "w": 1804,
-  "h": 1257,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 697
+  "th": 755,
+  "caption": "Kitty (Kvile Skumring) \u00b7 bat showing TypeScript file"
  },
  {
-  "app": "bat",
-  "variant": "skumring",
-  "n": 3,
-  "file": "bat-skumring-03",
-  "w": 1804,
-  "h": 1257,
+  "app": "claude-code",
+  "variant": "dag",
+  "n": 1,
+  "file": "claude-code-dag-01",
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 697
+  "th": 755,
+  "caption": "Kitty (Kvile Dag) \u00b7 Git diff on Rust file"
+ },
+ {
+  "app": "claude-code",
+  "variant": "dag",
+  "n": 2,
+  "file": "claude-code-dag-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Dag) \u00b7 Busy session"
+ },
+ {
+  "app": "claude-code",
+  "variant": "kontrast",
+  "n": 1,
+  "file": "claude-code-kontrast-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Kontrast) \u00b7 Git diff on Rust file"
+ },
+ {
+  "app": "claude-code",
+  "variant": "kontrast",
+  "n": 2,
+  "file": "claude-code-kontrast-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Kontrast) \u00b7 Busy session"
+ },
+ {
+  "app": "claude-code",
+  "variant": "natt",
+  "n": 1,
+  "file": "claude-code-natt-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Natt) \u00b7 Git diff on Rust file"
+ },
+ {
+  "app": "claude-code",
+  "variant": "natt",
+  "n": 2,
+  "file": "claude-code-natt-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Natt) \u00b7 Busy session"
+ },
+ {
+  "app": "claude-code",
+  "variant": "skumring",
+  "n": 1,
+  "file": "claude-code-skumring-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Skumring) \u00b7 Git diff on Rust file"
+ },
+ {
+  "app": "claude-code",
+  "variant": "skumring",
+  "n": 2,
+  "file": "claude-code-skumring-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Skumring) \u00b7 Busy session"
+ },
+ {
+  "app": "dircolors",
+  "variant": "dag",
+  "n": 1,
+  "file": "dircolors-dag-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Dag) \u00b7 gls listing"
+ },
+ {
+  "app": "dircolors",
+  "variant": "dag",
+  "n": 2,
+  "file": "dircolors-dag-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Dag) \u00b7 eza listing"
+ },
+ {
+  "app": "dircolors",
+  "variant": "kontrast",
+  "n": 1,
+  "file": "dircolors-kontrast-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Kontrast) \u00b7 gls listing"
+ },
+ {
+  "app": "dircolors",
+  "variant": "kontrast",
+  "n": 2,
+  "file": "dircolors-kontrast-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Kontrast) \u00b7 eza listing"
+ },
+ {
+  "app": "dircolors",
+  "variant": "natt",
+  "n": 1,
+  "file": "dircolors-natt-01",
+  "w": 2044,
+  "h": 1557,
+  "tw": 1000,
+  "th": 762,
+  "caption": "Kitty (Kvile Natt) \u00b7 gls listing"
+ },
+ {
+  "app": "dircolors",
+  "variant": "natt",
+  "n": 2,
+  "file": "dircolors-natt-02",
+  "w": 2044,
+  "h": 1557,
+  "tw": 1000,
+  "th": 762,
+  "caption": "Kitty (Kvile Natt) \u00b7 eza listing"
+ },
+ {
+  "app": "dircolors",
+  "variant": "skumring",
+  "n": 1,
+  "file": "dircolors-skumring-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Skumring) \u00b7 gls listing"
+ },
+ {
+  "app": "dircolors",
+  "variant": "skumring",
+  "n": 2,
+  "file": "dircolors-skumring-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Skumring) \u00b7 eza listing"
+ },
+ {
+  "app": "git",
+  "variant": "dag",
+  "n": 1,
+  "file": "git-dag-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Dag) \u00b7 git status, log and branch"
+ },
+ {
+  "app": "git",
+  "variant": "dag",
+  "n": 2,
+  "file": "git-dag-02",
+  "w": 2044,
+  "h": 1557,
+  "tw": 1000,
+  "th": 762,
+  "caption": "Kitty (Kvile Dag) \u00b7 git diff"
+ },
+ {
+  "app": "git",
+  "variant": "kontrast",
+  "n": 1,
+  "file": "git-kontrast-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Kontrast) \u00b7 git status, log and branch"
+ },
+ {
+  "app": "git",
+  "variant": "kontrast",
+  "n": 2,
+  "file": "git-kontrast-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Kontrast) \u00b7 git diff"
+ },
+ {
+  "app": "git",
+  "variant": "natt",
+  "n": 1,
+  "file": "git-natt-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Natt) \u00b7 git status, log and branch"
+ },
+ {
+  "app": "git",
+  "variant": "natt",
+  "n": 2,
+  "file": "git-natt-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Natt) \u00b7 git diff"
+ },
+ {
+  "app": "git",
+  "variant": "skumring",
+  "n": 1,
+  "file": "git-skumring-01",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Skumring) \u00b7 git status, log and branch"
+ },
+ {
+  "app": "git",
+  "variant": "skumring",
+  "n": 2,
+  "file": "git-skumring-02",
+  "w": 2042,
+  "h": 1542,
+  "tw": 1000,
+  "th": 755,
+  "caption": "Kitty (Kvile Skumring) \u00b7 git diff"
  },
  {
   "app": "kitty",
   "variant": "dag",
   "n": 1,
   "file": "kitty-dag-01",
-  "w": 1498,
-  "h": 1063,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 710
+  "th": 755,
+  "caption": "Shell session: ls (Kvile Dag), git status and git log"
  },
  {
   "app": "kitty",
   "variant": "dag",
   "n": 2,
   "file": "kitty-dag-02",
-  "w": 1498,
-  "h": 1063,
+  "w": 2044,
+  "h": 1557,
   "tw": 1000,
-  "th": 710
+  "th": 762,
+  "caption": "Full-window tool: bat with a Swift file"
  },
  {
   "app": "kitty",
   "variant": "kontrast",
   "n": 1,
   "file": "kitty-kontrast-01",
-  "w": 1498,
-  "h": 1063,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 710
+  "th": 755,
+  "caption": "Shell session: ls, git status and git log"
  },
  {
   "app": "kitty",
   "variant": "kontrast",
   "n": 2,
   "file": "kitty-kontrast-02",
-  "w": 1498,
-  "h": 1063,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 710
+  "th": 755,
+  "caption": "Full-window tool: bat with a Swift file"
  },
  {
   "app": "kitty",
   "variant": "natt",
   "n": 1,
   "file": "kitty-natt-01",
-  "w": 1498,
-  "h": 1063,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 710
+  "th": 755,
+  "caption": "Shell session: ls, git status and git log"
  },
  {
   "app": "kitty",
   "variant": "natt",
   "n": 2,
   "file": "kitty-natt-02",
-  "w": 1498,
-  "h": 1063,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 710
+  "th": 755,
+  "caption": "Full-window tool: bat with a Swift file"
  },
  {
   "app": "kitty",
   "variant": "skumring",
   "n": 1,
   "file": "kitty-skumring-01",
-  "w": 1498,
-  "h": 1063,
+  "w": 2042,
+  "h": 1542,
   "tw": 1000,
-  "th": 710
+  "th": 755,
+  "caption": "Shell session: ls, git status and git log"
  },
  {
   "app": "kitty",
   "variant": "skumring",
   "n": 2,
   "file": "kitty-skumring-02",
-  "w": 1498,
-  "h": 1063,
+  "w": 2044,
+  "h": 1557,
   "tw": 1000,
-  "th": 710
+  "th": 762,
+  "caption": "Full-window tool: bat with a Swift file"
+ },
+ {
+  "app": "visual-studio-code",
+  "variant": "dag",
+  "n": 1,
+  "file": "visual-studio-code-dag-01",
+  "w": 2200,
+  "h": 1381,
+  "tw": 1000,
+  "th": 628,
+  "caption": "Rust file with project navigator and git in terminal"
+ },
+ {
+  "app": "visual-studio-code",
+  "variant": "dag",
+  "n": 2,
+  "file": "visual-studio-code-dag-02",
+  "w": 2200,
+  "h": 1381,
+  "tw": 1000,
+  "th": 628,
+  "caption": "TypeScript file with project navigator and git in terminal"
+ },
+ {
+  "app": "visual-studio-code",
+  "variant": "kontrast",
+  "n": 1,
+  "file": "visual-studio-code-kontrast-01",
+  "w": 2200,
+  "h": 1381,
+  "tw": 1000,
+  "th": 628,
+  "caption": "Rust file with project navigator and git in terminal"
+ },
+ {
+  "app": "visual-studio-code",
+  "variant": "kontrast",
+  "n": 2,
+  "file": "visual-studio-code-kontrast-02",
+  "w": 2200,
+  "h": 1381,
+  "tw": 1000,
+  "th": 628,
+  "caption": "TypeScript file with project navigator and git in terminal"
+ },
+ {
+  "app": "visual-studio-code",
+  "variant": "natt",
+  "n": 1,
+  "file": "visual-studio-code-natt-01",
+  "w": 2200,
+  "h": 1381,
+  "tw": 1000,
+  "th": 628,
+  "caption": "Rust file with project navigator and git in terminal"
+ },
+ {
+  "app": "visual-studio-code",
+  "variant": "natt",
+  "n": 2,
+  "file": "visual-studio-code-natt-02",
+  "w": 2200,
+  "h": 1381,
+  "tw": 1000,
+  "th": 628,
+  "caption": "TypeScript file with project navigator and git in terminal"
+ },
+ {
+  "app": "visual-studio-code",
+  "variant": "skumring",
+  "n": 1,
+  "file": "visual-studio-code-skumring-01",
+  "w": 2200,
+  "h": 1381,
+  "tw": 1000,
+  "th": 628,
+  "caption": "Rust file with project navigator and git in terminal"
+ },
+ {
+  "app": "visual-studio-code",
+  "variant": "skumring",
+  "n": 2,
+  "file": "visual-studio-code-skumring-02",
+  "w": 2200,
+  "h": 1381,
+  "tw": 1000,
+  "th": 628,
+  "caption": "TypeScript file with project navigator and git in terminal"
  },
  {
   "app": "xcode",
@@ -207,7 +623,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Swift file with the project navigator"
  },
  {
   "app": "xcode",
@@ -217,7 +634,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Selection and a warning in the gutter"
  },
  {
   "app": "xcode",
@@ -227,7 +645,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Debug console stopped at a breakpoint"
  },
  {
   "app": "xcode",
@@ -237,7 +656,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Swift file with the project navigator"
  },
  {
   "app": "xcode",
@@ -247,7 +667,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Selection and a warning in the gutter"
  },
  {
   "app": "xcode",
@@ -257,7 +678,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Debug console stopped at a breakpoint"
  },
  {
   "app": "xcode",
@@ -267,7 +689,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Swift file with the project navigator"
  },
  {
   "app": "xcode",
@@ -277,7 +700,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Selection and a warning in the gutter"
  },
  {
   "app": "xcode",
@@ -287,7 +711,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Debug console stopped at a breakpoint"
  },
  {
   "app": "xcode",
@@ -297,7 +722,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Swift file with the project navigator"
  },
  {
   "app": "xcode",
@@ -307,7 +733,8 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Selection and a warning in the gutter"
  },
  {
   "app": "xcode",
@@ -317,6 +744,7 @@
   "w": 2200,
   "h": 1398,
   "tw": 1000,
-  "th": 636
+  "th": 636,
+  "caption": "Debug console stopped at a breakpoint"
  }
 ]

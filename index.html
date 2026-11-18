@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kvile</title>
-<meta name="description" content="Kvile is a calm, colorblind-checked color theme for 52 apps: editors, terminals, shells, command-line tools and browsers. Color that lets your eyes rest.">
+<meta name="description" content="Kvile is a calm, colorblind-checked color theme for 64 apps: editors, terminals, shells, command-line tools and browsers. Color that lets your eyes rest.">
 <link rel="canonical" href="https://kvile.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kvile">
 <meta property="og:title" content="Kvile: color that lets your eyes rest">
-<meta property="og:description" content="A calm, colorblind-checked color theme for 52 apps. Four variants, from night to high contrast. Plus a free e-book on color for screens.">
+<meta property="og:description" content="A calm, colorblind-checked color theme for 64 apps. Four variants, from night to high contrast. Plus two free e-books, on color for screens and on fonts for code.">
 <meta property="og:url" content="https://kvile.dev/">
 <meta property="og:image" content="https://kvile.dev/og.png">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,6 @@
 <script>
 (function(){var t='natt';try{t=localStorage.getItem('kvile-theme')||t}catch(e){}
 if(!/^(natt|skumring|dag|kontrast)$/.test(t))t='natt';
-try{if(!localStorage.getItem('kvile-theme')&&matchMedia('(prefers-color-scheme: light)').matches)t='dag'}catch(e){}
 document.documentElement.dataset.theme=t})();
 </script>
 <style>
@@ -104,13 +103,44 @@ html[data-theme="kontrast"] .for.blk[data-for="kontrast"]{display:block}
 .frame:target{border-color:var(--function);box-shadow:0 0 0 3px color-mix(in srgb,var(--function) 20%,transparent),0 14px 30px -22px color-mix(in srgb,var(--function) 28%,transparent)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
 .chips a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--function) 40%,var(--border));background:var(--raised);color:var(--fg);text-decoration:none;font-size:.92rem;font-weight:600}
-.chips a::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--function)}
+.chips a::before{content:"";width:16px;height:16px;background:var(--function)}
 .chips a:hover{background:color-mix(in srgb,var(--function) 18%,var(--raised));border-color:var(--function)}
-.grp + .chips + .shots{margin-top:22px}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0;padding:4px;border-radius:14px;background:var(--raised);border:1px solid var(--border);width:fit-content;max-width:100%}
+.cats button{all:unset;cursor:pointer;padding:7px 14px;border-radius:10px;font-weight:600;font-size:.92rem;color:var(--muted)}
+.cats button i{font-style:normal;font-weight:500;opacity:.7;margin-left:4px}
+.cats button:hover{color:var(--fg)}
+.cats button.on{background:var(--function);color:var(--bg)}
+.cats button:focus-visible,.chips a:focus-visible{outline:2px solid var(--function);outline-offset:2px}
+.chips a[hidden]{display:none}
+.grp-sub{margin:4px 0 0;color:var(--muted);font-size:.95rem}
+.apps-sub{margin-top:clamp(36px,5vw,60px);padding-top:clamp(22px,3vw,32px);border-top:2px solid color-mix(in srgb,var(--function) 45%,var(--border))}
+.apps-sub .grp{margin:0;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:600;letter-spacing:-.01em;color:var(--fg);display:flex;align-items:center;gap:12px}
+.apps-sub .grp::before{content:"";width:6px;height:1.1em;border-radius:3px;background:var(--function)}
+.apps-sub .grp .n{font-size:.5em;font-weight:600;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--function) 18%,var(--raised));color:var(--function);letter-spacing:0}
+.apps-sub .grp-sub{margin:8px 0 0;font-size:1rem}
+.apps-sub[hidden]{display:none}
+.bk2{background:var(--bg)}
+.bk2 .book-grid{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+.bk2 .bk-cover{order:2}
+@media(max-width:820px){.bk2 .book-grid{grid-template-columns:minmax(0,1fr)}.bk2 .bk-cover{order:0}}
+.chips a[aria-current="true"]{background:var(--function);border-color:var(--function);color:var(--bg)}
+.chips a[aria-current="true"]::before{background:var(--bg)}
+.shots.pick,.grid.pick{display:block;max-width:960px}
+.grid.stage{margin-top:22px}
+.pick > .frame{display:none}
+.pick > .frame.on{display:block}
+.grid.pick > .frame.pv{max-width:560px}
 .chips + .grid{margin-top:22px}
 .frame header{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .frame h3{margin:0;font-weight:600;font-size:1.05rem}
-.frame .dot{width:10px;height:10px;border-radius:50%;background:var(--function);box-shadow:0 0 0 4px color-mix(in srgb,var(--function) 22%,transparent)}
+.frame .dot{width:20px;height:20px;background:var(--function);flex:none}
+.cats button[data-cat]:not([data-cat="all"])::before{content:"";display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-2px;background:currentColor}
+.chips a[data-cat="editor"]::before,.cats button[data-cat="editor"]::before,.frame[data-cat="editor"] .dot{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D%22M8%207l-5%205%205%205M16%207l5%205-5%205M14%204l-4%2016%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D%22M8%207l-5%205%205%205M16%207l5%205-5%205M14%204l-4%2016%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.chips a[data-cat="terminal"]::before,.cats button[data-cat="terminal"]::before,.frame[data-cat="terminal"] .dot{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M7%209.5l3%202.5-3%202.5M12.5%2015h4.5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222.5%22%2F%3E%3Cpath%20d%3D%22M7%209.5l3%202.5-3%202.5M12.5%2015h4.5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.chips a[data-cat="shell"]::before,.cats button[data-cat="shell"]::before,.frame[data-cat="shell"] .dot{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D%22M6%207l6%205-6%205%22%2F%3E%3Cpath%20d%3D%22M13%2018h6%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D%22M6%207l6%205-6%205%22%2F%3E%3Cpath%20d%3D%22M13%2018h6%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.chips a[data-cat="browser"]::before,.cats button[data-cat="browser"]::before,.frame[data-cat="browser"] .dot{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18M12%203c3%203.2%203%2014.8%200%2018M12%203c-3%203.2-3%2014.8%200%2018%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M3%2012h18M12%203c3%203.2%203%2014.8%200%2018M12%203c-3%203.2-3%2014.8%200%2018%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.chips a[data-cat="app"]::before,.cats button[data-cat="app"]::before,.frame[data-cat="app"] .dot{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%224%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2213%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%224%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2213%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2213%22%20width%3D%227%22%20height%3D%227%22%20rx%3D%221.5%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+.chips a[data-cat="web"]::before,.cats button[data-cat="web"]::before,.frame[data-cat="web"] .dot{-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D%22M6%2016L12%204l6%2012M8.5%2011.5h7%22%2F%3E%3Cpath%20d%3D%22M4%2020.5h16%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%20fill%3D'none'%20stroke%3D'black'%20stroke-width%3D'2'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%3E%3Cpath%20d%3D%22M6%2016L12%204l6%2012M8.5%2011.5h7%22%2F%3E%3Cpath%20d%3D%22M4%2020.5h16%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 .frame .kind{margin-left:auto;color:var(--muted);font-size:.85rem}
 .mosaic{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
 .mosaic.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -238,6 +268,8 @@ dialog#reader::backdrop{background:rgba(0,0,0,.6)}
 .deal-main{padding:clamp(24px,4vw,40px);border:2px solid var(--function);border-radius:20px;background:var(--surface);box-shadow:0 36px 100px -36px color-mix(in srgb,var(--function) 65%,transparent)}
 .deal-main h3{margin:0;color:var(--function);font-weight:600;font-size:1.1rem}
 .deal-price{margin:8px 0 22px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.deal-price span{font-size:clamp(3.6rem,8vw,5.2rem);font-weight:300;letter-spacing:-.03em;line-height:1}.deal-price s{font-size:1.6rem;color:var(--muted)}.deal-price em{font-style:normal;color:var(--muted)}
+.deal-price s{font-size:2.2rem;text-decoration-thickness:3px}.deal-price .was{flex-basis:100%;font-size:.95rem;font-weight:600;color:var(--function)}
+.promo-bar s{opacity:.75}.buy-bar s{opacity:.7}.hero-badge .later{color:var(--muted);font-size:1.05rem;font-weight:600}
 .ticks{margin:0 0 28px;padding:0;list-style:none;display:grid;gap:10px}.ticks li{position:relative;padding-left:28px}.ticks li::before{content:"\2713";position:absolute;left:0;top:0;color:var(--function);font-weight:700}
 .deal-note{margin:12px 0 0;color:var(--muted);font-size:.88rem;text-align:center}
 .deal-free{padding:clamp(22px,3vw,30px);border:1px solid var(--border);border-radius:20px;background:var(--bg);align-self:center}
@@ -263,10 +295,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </style>
 </head>
 <body>
-<div class="promo-bar" role="note"><span>Early bird: all 52 apps, four variants, <b>$39 once</b>.</span><a href="https://asconix.lemonsqueezy.com/checkout/buy/35bfd729-6815-481e-844d-d1baabd27918" data-goatcounter-click="buy-topbar">Get it now &rarr;</a></div>
+<div class="promo-bar" role="note"><span>Early bird: all 64 apps, four variants, <b>$39 once</b> <s>$79</s>. The price goes to $79 after the early bird.</span><a href="https://asconix.lemonsqueezy.com/checkout/buy/35bfd729-6815-481e-844d-d1baabd27918" data-goatcounter-click="buy-topbar">Get it now &rarr;</a></div>
 <nav><div class="wrap">
   <a class="brand" href="#top"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="9" fill="var(--function)"/><circle cx="20.5" cy="12.5" r="8" fill="var(--bg)"/></svg>Kvile</a>
-  <div class="links"><a href="#apps">Apps</a><a href="#palette">Palette</a><a href="#wallpapers">Wallpapers</a><a href="#book">Book</a><a class="hot" href="#early">Early bird $39</a></div>
+  <div class="links"><a href="#apps">Apps</a><a href="#palette">Palette</a><a href="#wallpapers">Wallpapers</a><a href="#books">E-books</a><a class="hot" href="#early">Early bird $39</a></div>
   <div class="switch" role="radiogroup" aria-label="Kvile variant">
 <button type="button" role="radio" aria-checked="false" data-set="natt"><i style="background:#0d151b;border-color:#57a3f7"><b style="background:#57a3f7"></b></i><span>Natt</span></button>
 <button type="button" role="radio" aria-checked="false" data-set="skumring"><i style="background:#1a232b;border-color:#5d9de5"><b style="background:#5d9de5"></b></i><span>Skumring</span></button>
@@ -279,10 +311,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <header class="hero"><div class="wrap">
   <div>
     <h1>Color that lets your eyes rest.</h1>
-    <p class="lede">One calm palette for the 52 apps you work in all day. Four variants, from night to high contrast.</p>
-    <p class="hero-badge"><span class="badge">Early bird</span> <b>$39</b> one time, every update included</p>
-    <div class="cta"><a class="btn main xl" href="https://asconix.lemonsqueezy.com/checkout/buy/35bfd729-6815-481e-844d-d1baabd27918" data-goatcounter-click="buy-hero">Get early bird, $39</a><a class="btn ghost" href="#apps">See all 52 apps</a></div>
-    <p class="bk-line"><a href="#book">New: a free e-book on color for screens &rarr;</a></p>
+    <p class="lede">One calm palette for the 64 apps you work in all day. Four variants, from night to high contrast.</p>
+    <p class="hero-badge"><span class="badge">Early bird</span> <s>$79</s> <b>$39</b> one time, every update included</p>
+    <div class="cta"><a class="btn main xl" href="https://asconix.lemonsqueezy.com/checkout/buy/35bfd729-6815-481e-844d-d1baabd27918" data-goatcounter-click="buy-hero">Get early bird, $39</a><a class="btn ghost" href="#apps">See all 64 apps</a></div>
+    <p class="bk-line"><a href="#books">Free e-book: color for screens</a> &middot; <a href="#type-book">Free e-book: type for code</a> &rarr;</p>
     <p class="now"><strong>Kvile <span class="for" data-for="natt">Natt</span><span class="for" data-for="skumring">Skumring</span><span class="for" data-for="dag">Dag</span><span class="for" data-for="kontrast">Kontrast</span></strong> (<span class="for" data-for="natt">night</span><span class="for" data-for="skumring">dusk</span><span class="for" data-for="dag">day</span><span class="for" data-for="kontrast">high contrast</span>). <span class="for" data-for="natt">The default. Deep blue-black with a soft, cool light. Made for long evenings.</span><span class="for" data-for="skumring">A little lighter than Natt. For rooms that are not quite dark.</span><span class="for" data-for="dag">The light variant. Pale blue-white paper and ink that stays readable in daylight.</span><span class="for" data-for="kontrast">The same palette pushed to the highest contrast, for bright rooms and tired eyes.</span> Use the switch above: the whole page changes with it.</p>
   </div>
   <div class="win" aria-label="Code in the current Kvile variant">
@@ -317,318 +349,375 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 </div></header>
 
 <section class="wallsec" id="apps"><div class="wrap">
-  <h2>52 apps, one palette.</h2>
-  <p class="sub">Editors, terminals, shells, command-line tools, browsers and more. Each preview below uses the real Kvile colors.</p>
-  <h3 class="grp">In the real apps</h3>
-  <nav class="chips" aria-label="Apps with screenshots"><a href="#app-bat">bat</a><a href="#app-kitty">kitty</a><a href="#app-xcode">Xcode</a></nav>
-  <div class="shots">
-<article class="frame" id="app-bat">
+  <h2>64 apps, one palette.</h2>
+  <p class="sub">Editors, terminals, shells, command-line tools, browsers and more. Filter by kind, pick an app, and use the switch above to change the variant.</p>
+  <section class="apps-sub" aria-labelledby="sub-wild"><h3 class="grp" id="sub-wild">In the wild <span class="n">8</span></h3><p class="grp-sub">Real screenshots, taken in the apps themselves.</p>
+  <div class="cats" role="group" aria-label="Filter by category"><button type="button" class="on" data-cat="all" aria-pressed="true">All <i>8</i></button><button type="button" data-cat="editor" aria-pressed="false">Editors <i>2</i></button><button type="button" data-cat="terminal" aria-pressed="false">Terminals <i>2</i></button><button type="button" data-cat="shell" aria-pressed="false">Shell & CLI <i>4</i></button></div>
+  <nav class="chips" aria-label="Apps with real screenshots"><a href="#app-alacritty" data-cat="terminal">Alacritty</a><a href="#app-bat" data-cat="shell">bat</a><a href="#app-claude-code" data-cat="shell">Claude Code</a><a href="#app-dircolors" data-cat="shell">dircolors</a><a href="#app-git" data-cat="shell">git</a><a href="#app-kitty" data-cat="terminal">kitty</a><a href="#app-visual-studio-code" data-cat="editor">Visual Studio Code</a><a href="#app-xcode" data-cat="editor">Xcode</a></nav>
+  <div class="grid stage">
+<article class="frame" id="app-alacritty" data-cat="terminal">
+  <header><span class="dot" aria-hidden="true"></span><h3>Alacritty</h3><span class="kind">terminal</span></header>
+  <div class="for blk" data-for="natt"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="alacritty-natt" data-i="0" aria-label="Open screenshot 1 of 2, Alacritty, Kvile Natt: Shell session: ls, git status and git log"><img src="screenshots/alacritty-natt-01-t.webp" width="1000" height="779" alt="Alacritty in Kvile Natt: Shell session: ls, git status and git log, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="alacritty-natt" data-i="1" aria-label="Open screenshot 2 of 2, Alacritty, Kvile Natt: Git history with decorations"><img src="screenshots/alacritty-natt-02-t.webp" width="1000" height="779" alt="Alacritty in Kvile Natt: Git history with decorations, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="alacritty-skumring" data-i="0" aria-label="Open screenshot 1 of 2, Alacritty, Kvile Skumring: Shell session: ls, git status and git log"><img src="screenshots/alacritty-skumring-01-t.webp" width="1000" height="779" alt="Alacritty in Kvile Skumring: Shell session: ls, git status and git log, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="alacritty-skumring" data-i="1" aria-label="Open screenshot 2 of 2, Alacritty, Kvile Skumring: Git history with decorations"><img src="screenshots/alacritty-skumring-02-t.webp" width="1000" height="779" alt="Alacritty in Kvile Skumring: Git history with decorations, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="alacritty-dag" data-i="0" aria-label="Open screenshot 1 of 2, Alacritty, Kvile Dag: Shell session: ls, git status and git log"><img src="screenshots/alacritty-dag-01-t.webp" width="1000" height="779" alt="Alacritty in Kvile Dag: Shell session: ls, git status and git log, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="alacritty-dag" data-i="1" aria-label="Open screenshot 2 of 2, Alacritty, Kvile Dag: Git history with decorations"><img src="screenshots/alacritty-dag-02-t.webp" width="1000" height="779" alt="Alacritty in Kvile Dag: Git history with decorations, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="alacritty-kontrast" data-i="0" aria-label="Open screenshot 1 of 2, Alacritty, Kvile Kontrast: Shell session: ls, git status and git log"><img src="screenshots/alacritty-kontrast-01-t.webp" width="1000" height="786" alt="Alacritty in Kvile Kontrast: Shell session: ls, git status and git log, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="alacritty-kontrast" data-i="1" aria-label="Open screenshot 2 of 2, Alacritty, Kvile Kontrast: Git history with decorations"><img src="screenshots/alacritty-kontrast-02-t.webp" width="1000" height="779" alt="Alacritty in Kvile Kontrast: Git history with decorations, screenshot 2" loading="lazy" decoding="async"></button></div></div>
+</article>
+<article class="frame" id="app-bat" data-cat="shell">
   <header><span class="dot" aria-hidden="true"></span><h3>bat</h3><span class="kind">cli</span></header>
-  <div class="for blk" data-for="natt"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="bat-natt" data-i="0" aria-label="Open screenshot 1 of 3, bat, Kvile Natt"><img src="screenshots/bat-natt-01-t.webp" width="1000" height="697" alt="bat in Kvile Natt, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="bat-natt" data-i="1" aria-label="Open screenshot 2 of 3, bat, Kvile Natt"><img src="screenshots/bat-natt-02-t.webp" width="1000" height="697" alt="bat in Kvile Natt, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="bat-natt" data-i="2" aria-label="Open screenshot 3 of 3, bat, Kvile Natt"><img src="screenshots/bat-natt-03-t.webp" width="1000" height="697" alt="bat in Kvile Natt, screenshot 3" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="bat-skumring" data-i="0" aria-label="Open screenshot 1 of 3, bat, Kvile Skumring"><img src="screenshots/bat-skumring-01-t.webp" width="1000" height="697" alt="bat in Kvile Skumring, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="bat-skumring" data-i="1" aria-label="Open screenshot 2 of 3, bat, Kvile Skumring"><img src="screenshots/bat-skumring-02-t.webp" width="1000" height="697" alt="bat in Kvile Skumring, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="bat-skumring" data-i="2" aria-label="Open screenshot 3 of 3, bat, Kvile Skumring"><img src="screenshots/bat-skumring-03-t.webp" width="1000" height="697" alt="bat in Kvile Skumring, screenshot 3" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="bat-dag" data-i="0" aria-label="Open screenshot 1 of 3, bat, Kvile Dag"><img src="screenshots/bat-dag-01-t.webp" width="1000" height="697" alt="bat in Kvile Dag, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="bat-dag" data-i="1" aria-label="Open screenshot 2 of 3, bat, Kvile Dag"><img src="screenshots/bat-dag-02-t.webp" width="1000" height="697" alt="bat in Kvile Dag, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="bat-dag" data-i="2" aria-label="Open screenshot 3 of 3, bat, Kvile Dag"><img src="screenshots/bat-dag-03-t.webp" width="1000" height="697" alt="bat in Kvile Dag, screenshot 3" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="bat-kontrast" data-i="0" aria-label="Open screenshot 1 of 3, bat, Kvile Kontrast"><img src="screenshots/bat-kontrast-01-t.webp" width="1000" height="697" alt="bat in Kvile Kontrast, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="bat-kontrast" data-i="1" aria-label="Open screenshot 2 of 3, bat, Kvile Kontrast"><img src="screenshots/bat-kontrast-02-t.webp" width="1000" height="697" alt="bat in Kvile Kontrast, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="bat-kontrast" data-i="2" aria-label="Open screenshot 3 of 3, bat, Kvile Kontrast"><img src="screenshots/bat-kontrast-03-t.webp" width="1000" height="697" alt="bat in Kvile Kontrast, screenshot 3" loading="lazy" decoding="async"></button></div></div>
+  <div class="for blk" data-for="natt"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="bat-natt" data-i="0" aria-label="Open screenshot 1 of 2, bat, Kvile Natt: Kitty (Kvile Natt) · bat showing Rust file"><img src="screenshots/bat-natt-01-t.webp" width="1000" height="755" alt="bat in Kvile Natt: Kitty (Kvile Natt) · bat showing Rust file, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="bat-natt" data-i="1" aria-label="Open screenshot 2 of 2, bat, Kvile Natt: Kitty (Kvile Natt) · bat showing TypeScript file"><img src="screenshots/bat-natt-02-t.webp" width="1000" height="755" alt="bat in Kvile Natt: Kitty (Kvile Natt) · bat showing TypeScript file, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="bat-skumring" data-i="0" aria-label="Open screenshot 1 of 2, bat, Kvile Skumring: Kitty (Kvile Skumring) · bat showing Rust file"><img src="screenshots/bat-skumring-01-t.webp" width="1000" height="755" alt="bat in Kvile Skumring: Kitty (Kvile Skumring) · bat showing Rust file, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="bat-skumring" data-i="1" aria-label="Open screenshot 2 of 2, bat, Kvile Skumring: Kitty (Kvile Skumring) · bat showing TypeScript file"><img src="screenshots/bat-skumring-02-t.webp" width="1000" height="755" alt="bat in Kvile Skumring: Kitty (Kvile Skumring) · bat showing TypeScript file, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="bat-dag" data-i="0" aria-label="Open screenshot 1 of 2, bat, Kvile Dag: Kitty (Kvile Dag) · bat showing Rust file"><img src="screenshots/bat-dag-01-t.webp" width="1000" height="755" alt="bat in Kvile Dag: Kitty (Kvile Dag) · bat showing Rust file, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="bat-dag" data-i="1" aria-label="Open screenshot 2 of 2, bat, Kvile Dag: Kitty (Kvile Dag) · bat showing TypeScript file"><img src="screenshots/bat-dag-02-t.webp" width="1000" height="755" alt="bat in Kvile Dag: Kitty (Kvile Dag) · bat showing TypeScript file, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="bat-kontrast" data-i="0" aria-label="Open screenshot 1 of 2, bat, Kvile Kontrast: Kitty (Kvile Kontrast) · bat showing Rust file"><img src="screenshots/bat-kontrast-01-t.webp" width="1000" height="755" alt="bat in Kvile Kontrast: Kitty (Kvile Kontrast) · bat showing Rust file, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="bat-kontrast" data-i="1" aria-label="Open screenshot 2 of 2, bat, Kvile Kontrast: Kitty (Kvile Kontrast) · bat showing TypeScript file"><img src="screenshots/bat-kontrast-02-t.webp" width="1000" height="755" alt="bat in Kvile Kontrast: Kitty (Kvile Kontrast) · bat showing TypeScript file, screenshot 2" loading="lazy" decoding="async"></button></div></div>
 </article>
-<article class="frame" id="app-kitty">
+<article class="frame" id="app-claude-code" data-cat="shell">
+  <header><span class="dot" aria-hidden="true"></span><h3>Claude Code</h3><span class="kind">cli</span></header>
+  <div class="for blk" data-for="natt"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="claude-code-natt" data-i="0" aria-label="Open screenshot 1 of 2, Claude Code, Kvile Natt: Kitty (Kvile Natt) · Git diff on Rust file"><img src="screenshots/claude-code-natt-01-t.webp" width="1000" height="755" alt="Claude Code in Kvile Natt: Kitty (Kvile Natt) · Git diff on Rust file, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="claude-code-natt" data-i="1" aria-label="Open screenshot 2 of 2, Claude Code, Kvile Natt: Kitty (Kvile Natt) · Busy session"><img src="screenshots/claude-code-natt-02-t.webp" width="1000" height="755" alt="Claude Code in Kvile Natt: Kitty (Kvile Natt) · Busy session, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="claude-code-skumring" data-i="0" aria-label="Open screenshot 1 of 2, Claude Code, Kvile Skumring: Kitty (Kvile Skumring) · Git diff on Rust file"><img src="screenshots/claude-code-skumring-01-t.webp" width="1000" height="755" alt="Claude Code in Kvile Skumring: Kitty (Kvile Skumring) · Git diff on Rust file, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="claude-code-skumring" data-i="1" aria-label="Open screenshot 2 of 2, Claude Code, Kvile Skumring: Kitty (Kvile Skumring) · Busy session"><img src="screenshots/claude-code-skumring-02-t.webp" width="1000" height="755" alt="Claude Code in Kvile Skumring: Kitty (Kvile Skumring) · Busy session, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="claude-code-dag" data-i="0" aria-label="Open screenshot 1 of 2, Claude Code, Kvile Dag: Kitty (Kvile Dag) · Git diff on Rust file"><img src="screenshots/claude-code-dag-01-t.webp" width="1000" height="755" alt="Claude Code in Kvile Dag: Kitty (Kvile Dag) · Git diff on Rust file, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="claude-code-dag" data-i="1" aria-label="Open screenshot 2 of 2, Claude Code, Kvile Dag: Kitty (Kvile Dag) · Busy session"><img src="screenshots/claude-code-dag-02-t.webp" width="1000" height="755" alt="Claude Code in Kvile Dag: Kitty (Kvile Dag) · Busy session, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="claude-code-kontrast" data-i="0" aria-label="Open screenshot 1 of 2, Claude Code, Kvile Kontrast: Kitty (Kvile Kontrast) · Git diff on Rust file"><img src="screenshots/claude-code-kontrast-01-t.webp" width="1000" height="755" alt="Claude Code in Kvile Kontrast: Kitty (Kvile Kontrast) · Git diff on Rust file, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="claude-code-kontrast" data-i="1" aria-label="Open screenshot 2 of 2, Claude Code, Kvile Kontrast: Kitty (Kvile Kontrast) · Busy session"><img src="screenshots/claude-code-kontrast-02-t.webp" width="1000" height="755" alt="Claude Code in Kvile Kontrast: Kitty (Kvile Kontrast) · Busy session, screenshot 2" loading="lazy" decoding="async"></button></div></div>
+</article>
+<article class="frame" id="app-dircolors" data-cat="shell">
+  <header><span class="dot" aria-hidden="true"></span><h3>dircolors</h3><span class="kind">cli</span></header>
+  <div class="for blk" data-for="natt"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="dircolors-natt" data-i="0" aria-label="Open screenshot 1 of 2, dircolors, Kvile Natt: Kitty (Kvile Natt) · gls listing"><img src="screenshots/dircolors-natt-01-t.webp" width="1000" height="762" alt="dircolors in Kvile Natt: Kitty (Kvile Natt) · gls listing, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="dircolors-natt" data-i="1" aria-label="Open screenshot 2 of 2, dircolors, Kvile Natt: Kitty (Kvile Natt) · eza listing"><img src="screenshots/dircolors-natt-02-t.webp" width="1000" height="762" alt="dircolors in Kvile Natt: Kitty (Kvile Natt) · eza listing, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="dircolors-skumring" data-i="0" aria-label="Open screenshot 1 of 2, dircolors, Kvile Skumring: Kitty (Kvile Skumring) · gls listing"><img src="screenshots/dircolors-skumring-01-t.webp" width="1000" height="755" alt="dircolors in Kvile Skumring: Kitty (Kvile Skumring) · gls listing, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="dircolors-skumring" data-i="1" aria-label="Open screenshot 2 of 2, dircolors, Kvile Skumring: Kitty (Kvile Skumring) · eza listing"><img src="screenshots/dircolors-skumring-02-t.webp" width="1000" height="755" alt="dircolors in Kvile Skumring: Kitty (Kvile Skumring) · eza listing, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="dircolors-dag" data-i="0" aria-label="Open screenshot 1 of 2, dircolors, Kvile Dag: Kitty (Kvile Dag) · gls listing"><img src="screenshots/dircolors-dag-01-t.webp" width="1000" height="755" alt="dircolors in Kvile Dag: Kitty (Kvile Dag) · gls listing, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="dircolors-dag" data-i="1" aria-label="Open screenshot 2 of 2, dircolors, Kvile Dag: Kitty (Kvile Dag) · eza listing"><img src="screenshots/dircolors-dag-02-t.webp" width="1000" height="755" alt="dircolors in Kvile Dag: Kitty (Kvile Dag) · eza listing, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="dircolors-kontrast" data-i="0" aria-label="Open screenshot 1 of 2, dircolors, Kvile Kontrast: Kitty (Kvile Kontrast) · gls listing"><img src="screenshots/dircolors-kontrast-01-t.webp" width="1000" height="755" alt="dircolors in Kvile Kontrast: Kitty (Kvile Kontrast) · gls listing, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="dircolors-kontrast" data-i="1" aria-label="Open screenshot 2 of 2, dircolors, Kvile Kontrast: Kitty (Kvile Kontrast) · eza listing"><img src="screenshots/dircolors-kontrast-02-t.webp" width="1000" height="755" alt="dircolors in Kvile Kontrast: Kitty (Kvile Kontrast) · eza listing, screenshot 2" loading="lazy" decoding="async"></button></div></div>
+</article>
+<article class="frame" id="app-git" data-cat="shell">
+  <header><span class="dot" aria-hidden="true"></span><h3>git</h3><span class="kind">cli</span></header>
+  <div class="for blk" data-for="natt"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="git-natt" data-i="0" aria-label="Open screenshot 1 of 2, git, Kvile Natt: Kitty (Kvile Natt) · git status, log and branch"><img src="screenshots/git-natt-01-t.webp" width="1000" height="755" alt="git in Kvile Natt: Kitty (Kvile Natt) · git status, log and branch, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="git-natt" data-i="1" aria-label="Open screenshot 2 of 2, git, Kvile Natt: Kitty (Kvile Natt) · git diff"><img src="screenshots/git-natt-02-t.webp" width="1000" height="755" alt="git in Kvile Natt: Kitty (Kvile Natt) · git diff, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="git-skumring" data-i="0" aria-label="Open screenshot 1 of 2, git, Kvile Skumring: Kitty (Kvile Skumring) · git status, log and branch"><img src="screenshots/git-skumring-01-t.webp" width="1000" height="755" alt="git in Kvile Skumring: Kitty (Kvile Skumring) · git status, log and branch, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="git-skumring" data-i="1" aria-label="Open screenshot 2 of 2, git, Kvile Skumring: Kitty (Kvile Skumring) · git diff"><img src="screenshots/git-skumring-02-t.webp" width="1000" height="755" alt="git in Kvile Skumring: Kitty (Kvile Skumring) · git diff, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="git-dag" data-i="0" aria-label="Open screenshot 1 of 2, git, Kvile Dag: Kitty (Kvile Dag) · git status, log and branch"><img src="screenshots/git-dag-01-t.webp" width="1000" height="755" alt="git in Kvile Dag: Kitty (Kvile Dag) · git status, log and branch, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="git-dag" data-i="1" aria-label="Open screenshot 2 of 2, git, Kvile Dag: Kitty (Kvile Dag) · git diff"><img src="screenshots/git-dag-02-t.webp" width="1000" height="762" alt="git in Kvile Dag: Kitty (Kvile Dag) · git diff, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="git-kontrast" data-i="0" aria-label="Open screenshot 1 of 2, git, Kvile Kontrast: Kitty (Kvile Kontrast) · git status, log and branch"><img src="screenshots/git-kontrast-01-t.webp" width="1000" height="755" alt="git in Kvile Kontrast: Kitty (Kvile Kontrast) · git status, log and branch, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="git-kontrast" data-i="1" aria-label="Open screenshot 2 of 2, git, Kvile Kontrast: Kitty (Kvile Kontrast) · git diff"><img src="screenshots/git-kontrast-02-t.webp" width="1000" height="755" alt="git in Kvile Kontrast: Kitty (Kvile Kontrast) · git diff, screenshot 2" loading="lazy" decoding="async"></button></div></div>
+</article>
+<article class="frame" id="app-kitty" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>kitty</h3><span class="kind">terminal</span></header>
-  <div class="for blk" data-for="natt"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="kitty-natt" data-i="0" aria-label="Open screenshot 1 of 2, kitty, Kvile Natt"><img src="screenshots/kitty-natt-01-t.webp" width="1000" height="710" alt="kitty in Kvile Natt, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="kitty-natt" data-i="1" aria-label="Open screenshot 2 of 2, kitty, Kvile Natt"><img src="screenshots/kitty-natt-02-t.webp" width="1000" height="710" alt="kitty in Kvile Natt, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="kitty-skumring" data-i="0" aria-label="Open screenshot 1 of 2, kitty, Kvile Skumring"><img src="screenshots/kitty-skumring-01-t.webp" width="1000" height="710" alt="kitty in Kvile Skumring, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="kitty-skumring" data-i="1" aria-label="Open screenshot 2 of 2, kitty, Kvile Skumring"><img src="screenshots/kitty-skumring-02-t.webp" width="1000" height="710" alt="kitty in Kvile Skumring, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="kitty-dag" data-i="0" aria-label="Open screenshot 1 of 2, kitty, Kvile Dag"><img src="screenshots/kitty-dag-01-t.webp" width="1000" height="710" alt="kitty in Kvile Dag, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="kitty-dag" data-i="1" aria-label="Open screenshot 2 of 2, kitty, Kvile Dag"><img src="screenshots/kitty-dag-02-t.webp" width="1000" height="710" alt="kitty in Kvile Dag, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="kitty-kontrast" data-i="0" aria-label="Open screenshot 1 of 2, kitty, Kvile Kontrast"><img src="screenshots/kitty-kontrast-01-t.webp" width="1000" height="710" alt="kitty in Kvile Kontrast, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="kitty-kontrast" data-i="1" aria-label="Open screenshot 2 of 2, kitty, Kvile Kontrast"><img src="screenshots/kitty-kontrast-02-t.webp" width="1000" height="710" alt="kitty in Kvile Kontrast, screenshot 2" loading="lazy" decoding="async"></button></div></div>
+  <div class="for blk" data-for="natt"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="kitty-natt" data-i="0" aria-label="Open screenshot 1 of 2, kitty, Kvile Natt: Shell session: ls, git status and git log"><img src="screenshots/kitty-natt-01-t.webp" width="1000" height="755" alt="kitty in Kvile Natt: Shell session: ls, git status and git log, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="kitty-natt" data-i="1" aria-label="Open screenshot 2 of 2, kitty, Kvile Natt: Full-window tool: bat with a Swift file"><img src="screenshots/kitty-natt-02-t.webp" width="1000" height="755" alt="kitty in Kvile Natt: Full-window tool: bat with a Swift file, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="kitty-skumring" data-i="0" aria-label="Open screenshot 1 of 2, kitty, Kvile Skumring: Shell session: ls, git status and git log"><img src="screenshots/kitty-skumring-01-t.webp" width="1000" height="755" alt="kitty in Kvile Skumring: Shell session: ls, git status and git log, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="kitty-skumring" data-i="1" aria-label="Open screenshot 2 of 2, kitty, Kvile Skumring: Full-window tool: bat with a Swift file"><img src="screenshots/kitty-skumring-02-t.webp" width="1000" height="762" alt="kitty in Kvile Skumring: Full-window tool: bat with a Swift file, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="kitty-dag" data-i="0" aria-label="Open screenshot 1 of 2, kitty, Kvile Dag: Shell session: ls (Kvile Dag), git status and git log"><img src="screenshots/kitty-dag-01-t.webp" width="1000" height="755" alt="kitty in Kvile Dag: Shell session: ls (Kvile Dag), git status and git log, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="kitty-dag" data-i="1" aria-label="Open screenshot 2 of 2, kitty, Kvile Dag: Full-window tool: bat with a Swift file"><img src="screenshots/kitty-dag-02-t.webp" width="1000" height="762" alt="kitty in Kvile Dag: Full-window tool: bat with a Swift file, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="kitty-kontrast" data-i="0" aria-label="Open screenshot 1 of 2, kitty, Kvile Kontrast: Shell session: ls, git status and git log"><img src="screenshots/kitty-kontrast-01-t.webp" width="1000" height="755" alt="kitty in Kvile Kontrast: Shell session: ls, git status and git log, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="kitty-kontrast" data-i="1" aria-label="Open screenshot 2 of 2, kitty, Kvile Kontrast: Full-window tool: bat with a Swift file"><img src="screenshots/kitty-kontrast-02-t.webp" width="1000" height="755" alt="kitty in Kvile Kontrast: Full-window tool: bat with a Swift file, screenshot 2" loading="lazy" decoding="async"></button></div></div>
 </article>
-<article class="frame" id="app-xcode">
-  <header><span class="dot" aria-hidden="true"></span><h3>Xcode</h3><span class="kind">editor</span></header>
-  <div class="for blk" data-for="natt"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="xcode-natt" data-i="0" aria-label="Open screenshot 1 of 3, Xcode, Kvile Natt"><img src="screenshots/xcode-natt-01-t.webp" width="1000" height="636" alt="Xcode in Kvile Natt, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="xcode-natt" data-i="1" aria-label="Open screenshot 2 of 3, Xcode, Kvile Natt"><img src="screenshots/xcode-natt-02-t.webp" width="1000" height="636" alt="Xcode in Kvile Natt, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="xcode-natt" data-i="2" aria-label="Open screenshot 3 of 3, Xcode, Kvile Natt"><img src="screenshots/xcode-natt-03-t.webp" width="1000" height="636" alt="Xcode in Kvile Natt, screenshot 3" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="xcode-skumring" data-i="0" aria-label="Open screenshot 1 of 3, Xcode, Kvile Skumring"><img src="screenshots/xcode-skumring-01-t.webp" width="1000" height="636" alt="Xcode in Kvile Skumring, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="xcode-skumring" data-i="1" aria-label="Open screenshot 2 of 3, Xcode, Kvile Skumring"><img src="screenshots/xcode-skumring-02-t.webp" width="1000" height="636" alt="Xcode in Kvile Skumring, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="xcode-skumring" data-i="2" aria-label="Open screenshot 3 of 3, Xcode, Kvile Skumring"><img src="screenshots/xcode-skumring-03-t.webp" width="1000" height="636" alt="Xcode in Kvile Skumring, screenshot 3" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="xcode-dag" data-i="0" aria-label="Open screenshot 1 of 3, Xcode, Kvile Dag"><img src="screenshots/xcode-dag-01-t.webp" width="1000" height="636" alt="Xcode in Kvile Dag, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="xcode-dag" data-i="1" aria-label="Open screenshot 2 of 3, Xcode, Kvile Dag"><img src="screenshots/xcode-dag-02-t.webp" width="1000" height="636" alt="Xcode in Kvile Dag, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="xcode-dag" data-i="2" aria-label="Open screenshot 3 of 3, Xcode, Kvile Dag"><img src="screenshots/xcode-dag-03-t.webp" width="1000" height="636" alt="Xcode in Kvile Dag, screenshot 3" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="xcode-kontrast" data-i="0" aria-label="Open screenshot 1 of 3, Xcode, Kvile Kontrast"><img src="screenshots/xcode-kontrast-01-t.webp" width="1000" height="636" alt="Xcode in Kvile Kontrast, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="xcode-kontrast" data-i="1" aria-label="Open screenshot 2 of 3, Xcode, Kvile Kontrast"><img src="screenshots/xcode-kontrast-02-t.webp" width="1000" height="636" alt="Xcode in Kvile Kontrast, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="xcode-kontrast" data-i="2" aria-label="Open screenshot 3 of 3, Xcode, Kvile Kontrast"><img src="screenshots/xcode-kontrast-03-t.webp" width="1000" height="636" alt="Xcode in Kvile Kontrast, screenshot 3" loading="lazy" decoding="async"></button></div></div>
-</article>
-  </div>
-  <h3 class="grp">49 more, as previews</h3>
-  <nav class="chips" aria-label="Apps shown as previews"><a href="#pv-visual-studio-code">Visual Studio Code</a><a href="#pv-neovim">Neovim</a><a href="#pv-claude-code">Claude Code</a><a href="#pv-ghostty">Ghostty</a><a href="#pv-alacritty">Alacritty</a><a href="#pv-wezterm">WezTerm</a><a href="#pv-iterm2">iTerm2</a><a href="#pv-windows-terminal">Windows Terminal</a><a href="#pv-terminal-macos">Terminal (macOS)</a><a href="#pv-fish">fish</a><a href="#pv-zsh">zsh</a><a href="#pv-dank-linux">Dank Linux</a><a href="#pv-google-chrome">Google Chrome</a><a href="#pv-helium">Helium</a><a href="#pv-brave">Brave</a><a href="#pv-microsoft-edge">Microsoft Edge</a><a href="#pv-vivaldi">Vivaldi</a><a href="#pv-gnome-terminal">GNOME Terminal</a><a href="#pv-rootshell">rootshell</a><a href="#pv-konsole">Konsole</a><a href="#pv-xfce-terminal">Xfce Terminal</a><a href="#pv-tilix">Tilix</a><a href="#pv-terminator">Terminator</a><a href="#pv-putty">PuTTY</a><a href="#pv-mintty">mintty</a><a href="#pv-hyper">Hyper</a><a href="#pv-termite">Termite</a><a href="#pv-guake">Guake</a><a href="#pv-warp">Warp</a><a href="#pv-vim">Vim</a><a href="#pv-emacs">Emacs</a><a href="#pv-sublime-text">Sublime Text</a><a href="#pv-jetbrains-ides">JetBrains IDEs</a><a href="#pv-notepad">Notepad++</a><a href="#pv-gedit">gedit</a><a href="#pv-helix">Helix</a><a href="#pv-zed">Zed</a><a href="#pv-firefox">Firefox</a><a href="#pv-tmux">tmux</a><a href="#pv-zellij">Zellij</a><a href="#pv-yazi">Yazi</a><a href="#pv-starship">Starship</a><a href="#pv-lazygit">lazygit</a><a href="#pv-dircolors">dircolors</a><a href="#pv-xresources">Xresources</a><a href="#pv-slack">Slack</a><a href="#pv-insomnia">Insomnia</a><a href="#pv-obsidian">Obsidian</a><a href="#pv-highlight-js">highlight.js</a></nav>
-  <div class="grid">
-<article class="frame pv editor" id="pv-visual-studio-code">
+<article class="frame" id="app-visual-studio-code" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>Visual Studio Code</h3><span class="kind">editor</span></header>
-  <div class="tile"><span class="mock " aria-hidden="true"><div class="tabs"><span class="tab on">schedule.ts</span><span class="tab">theme.json</span></div><pre><span class="k">export function</span> <span class="f">schedule</span>(s: <span class="t">Session</span>) {
-  <span class="k">return</span> s.hours &lt; <span class="c">MAX_HOURS</span>;
-}
-<span class="m">// calm by default</span></pre><div class="status"><span>main</span><span>Ln 2, Col 10</span><span>TypeScript</span></div></span></div>
+  <div class="for blk" data-for="natt"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="visual-studio-code-natt" data-i="0" aria-label="Open screenshot 1 of 2, Visual Studio Code, Kvile Natt: Rust file with project navigator and git in terminal"><img src="screenshots/visual-studio-code-natt-01-t.webp" width="1000" height="628" alt="Visual Studio Code in Kvile Natt: Rust file with project navigator and git in terminal, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="visual-studio-code-natt" data-i="1" aria-label="Open screenshot 2 of 2, Visual Studio Code, Kvile Natt: TypeScript file with project navigator and git in terminal"><img src="screenshots/visual-studio-code-natt-02-t.webp" width="1000" height="628" alt="Visual Studio Code in Kvile Natt: TypeScript file with project navigator and git in terminal, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="visual-studio-code-skumring" data-i="0" aria-label="Open screenshot 1 of 2, Visual Studio Code, Kvile Skumring: Rust file with project navigator and git in terminal"><img src="screenshots/visual-studio-code-skumring-01-t.webp" width="1000" height="628" alt="Visual Studio Code in Kvile Skumring: Rust file with project navigator and git in terminal, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="visual-studio-code-skumring" data-i="1" aria-label="Open screenshot 2 of 2, Visual Studio Code, Kvile Skumring: TypeScript file with project navigator and git in terminal"><img src="screenshots/visual-studio-code-skumring-02-t.webp" width="1000" height="628" alt="Visual Studio Code in Kvile Skumring: TypeScript file with project navigator and git in terminal, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="visual-studio-code-dag" data-i="0" aria-label="Open screenshot 1 of 2, Visual Studio Code, Kvile Dag: Rust file with project navigator and git in terminal"><img src="screenshots/visual-studio-code-dag-01-t.webp" width="1000" height="628" alt="Visual Studio Code in Kvile Dag: Rust file with project navigator and git in terminal, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="visual-studio-code-dag" data-i="1" aria-label="Open screenshot 2 of 2, Visual Studio Code, Kvile Dag: TypeScript file with project navigator and git in terminal"><img src="screenshots/visual-studio-code-dag-02-t.webp" width="1000" height="628" alt="Visual Studio Code in Kvile Dag: TypeScript file with project navigator and git in terminal, screenshot 2" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n2"><button type="button" class="shot s1" data-gallery="visual-studio-code-kontrast" data-i="0" aria-label="Open screenshot 1 of 2, Visual Studio Code, Kvile Kontrast: Rust file with project navigator and git in terminal"><img src="screenshots/visual-studio-code-kontrast-01-t.webp" width="1000" height="628" alt="Visual Studio Code in Kvile Kontrast: Rust file with project navigator and git in terminal, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="visual-studio-code-kontrast" data-i="1" aria-label="Open screenshot 2 of 2, Visual Studio Code, Kvile Kontrast: TypeScript file with project navigator and git in terminal"><img src="screenshots/visual-studio-code-kontrast-02-t.webp" width="1000" height="628" alt="Visual Studio Code in Kvile Kontrast: TypeScript file with project navigator and git in terminal, screenshot 2" loading="lazy" decoding="async"></button></div></div>
 </article>
-<article class="frame pv editor" id="pv-neovim">
+<article class="frame" id="app-xcode" data-cat="editor">
+  <header><span class="dot" aria-hidden="true"></span><h3>Xcode</h3><span class="kind">editor</span></header>
+  <div class="for blk" data-for="natt"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="xcode-natt" data-i="0" aria-label="Open screenshot 1 of 3, Xcode, Kvile Natt: Swift file with the project navigator"><img src="screenshots/xcode-natt-01-t.webp" width="1000" height="636" alt="Xcode in Kvile Natt: Swift file with the project navigator, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="xcode-natt" data-i="1" aria-label="Open screenshot 2 of 3, Xcode, Kvile Natt: Selection and a warning in the gutter"><img src="screenshots/xcode-natt-02-t.webp" width="1000" height="636" alt="Xcode in Kvile Natt: Selection and a warning in the gutter, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="xcode-natt" data-i="2" aria-label="Open screenshot 3 of 3, Xcode, Kvile Natt: Debug console stopped at a breakpoint"><img src="screenshots/xcode-natt-03-t.webp" width="1000" height="636" alt="Xcode in Kvile Natt: Debug console stopped at a breakpoint, screenshot 3" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="skumring"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="xcode-skumring" data-i="0" aria-label="Open screenshot 1 of 3, Xcode, Kvile Skumring: Swift file with the project navigator"><img src="screenshots/xcode-skumring-01-t.webp" width="1000" height="636" alt="Xcode in Kvile Skumring: Swift file with the project navigator, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="xcode-skumring" data-i="1" aria-label="Open screenshot 2 of 3, Xcode, Kvile Skumring: Selection and a warning in the gutter"><img src="screenshots/xcode-skumring-02-t.webp" width="1000" height="636" alt="Xcode in Kvile Skumring: Selection and a warning in the gutter, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="xcode-skumring" data-i="2" aria-label="Open screenshot 3 of 3, Xcode, Kvile Skumring: Debug console stopped at a breakpoint"><img src="screenshots/xcode-skumring-03-t.webp" width="1000" height="636" alt="Xcode in Kvile Skumring: Debug console stopped at a breakpoint, screenshot 3" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="dag"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="xcode-dag" data-i="0" aria-label="Open screenshot 1 of 3, Xcode, Kvile Dag: Swift file with the project navigator"><img src="screenshots/xcode-dag-01-t.webp" width="1000" height="636" alt="Xcode in Kvile Dag: Swift file with the project navigator, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="xcode-dag" data-i="1" aria-label="Open screenshot 2 of 3, Xcode, Kvile Dag: Selection and a warning in the gutter"><img src="screenshots/xcode-dag-02-t.webp" width="1000" height="636" alt="Xcode in Kvile Dag: Selection and a warning in the gutter, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="xcode-dag" data-i="2" aria-label="Open screenshot 3 of 3, Xcode, Kvile Dag: Debug console stopped at a breakpoint"><img src="screenshots/xcode-dag-03-t.webp" width="1000" height="636" alt="Xcode in Kvile Dag: Debug console stopped at a breakpoint, screenshot 3" loading="lazy" decoding="async"></button></div></div><div class="for blk" data-for="kontrast"><div class="mosaic n3"><button type="button" class="shot s1" data-gallery="xcode-kontrast" data-i="0" aria-label="Open screenshot 1 of 3, Xcode, Kvile Kontrast: Swift file with the project navigator"><img src="screenshots/xcode-kontrast-01-t.webp" width="1000" height="636" alt="Xcode in Kvile Kontrast: Swift file with the project navigator, screenshot 1" loading="lazy" decoding="async"></button><button type="button" class="shot s2" data-gallery="xcode-kontrast" data-i="1" aria-label="Open screenshot 2 of 3, Xcode, Kvile Kontrast: Selection and a warning in the gutter"><img src="screenshots/xcode-kontrast-02-t.webp" width="1000" height="636" alt="Xcode in Kvile Kontrast: Selection and a warning in the gutter, screenshot 2" loading="lazy" decoding="async"></button><button type="button" class="shot s3" data-gallery="xcode-kontrast" data-i="2" aria-label="Open screenshot 3 of 3, Xcode, Kvile Kontrast: Debug console stopped at a breakpoint"><img src="screenshots/xcode-kontrast-03-t.webp" width="1000" height="636" alt="Xcode in Kvile Kontrast: Debug console stopped at a breakpoint, screenshot 3" loading="lazy" decoding="async"></button></div></div>
+</article>
+  </div></section>
+  <section class="apps-sub" aria-labelledby="sub-sketch"><h3 class="grp" id="sub-sketch">On the sketchpad <span class="n">56</span></h3><p class="grp-sub">Not photographed yet: drawn with the real Kvile colors, so you can see how each one will look.</p>
+  <div class="cats" role="group" aria-label="Filter by category"><button type="button" class="on" data-cat="all" aria-pressed="true">All <i>56</i></button><button type="button" data-cat="editor" aria-pressed="false">Editors <i>12</i></button><button type="button" data-cat="terminal" aria-pressed="false">Terminals <i>17</i></button><button type="button" data-cat="shell" aria-pressed="false">Shell & CLI <i>9</i></button><button type="button" data-cat="browser" aria-pressed="false">Browsers <i>6</i></button><button type="button" data-cat="app" aria-pressed="false">Apps <i>9</i></button><button type="button" data-cat="web" aria-pressed="false">Highlighters <i>3</i></button></div>
+  <nav class="chips" aria-label="Apps shown as sketches"><a href="#pv-brave" data-cat="browser">Brave</a><a href="#pv-btop" data-cat="shell">btop</a><a href="#pv-cursor" data-cat="editor">Cursor</a><a href="#pv-dank-linux" data-cat="app">Dank Linux</a><a href="#pv-devin-desktop" data-cat="editor">Devin Desktop</a><a href="#pv-discord" data-cat="app">Discord</a><a href="#pv-emacs" data-cat="editor">Emacs</a><a href="#pv-firefox" data-cat="browser">Firefox</a><a href="#pv-fish" data-cat="shell">fish</a><a href="#pv-gedit" data-cat="editor">gedit</a><a href="#pv-ghostty" data-cat="terminal">Ghostty</a><a href="#pv-gnome-terminal" data-cat="terminal">GNOME Terminal</a><a href="#pv-google-chrome" data-cat="browser">Google Chrome</a><a href="#pv-guake" data-cat="terminal">Guake</a><a href="#pv-helium" data-cat="browser">Helium</a><a href="#pv-helix" data-cat="editor">Helix</a><a href="#pv-highlight-js" data-cat="web">highlight.js</a><a href="#pv-hyper" data-cat="terminal">Hyper</a><a href="#pv-insomnia" data-cat="app">Insomnia</a><a href="#pv-iterm2" data-cat="terminal">iTerm2</a><a href="#pv-jetbrains-ides" data-cat="editor">JetBrains IDEs</a><a href="#pv-konsole" data-cat="terminal">Konsole</a><a href="#pv-lazygit" data-cat="shell">lazygit</a><a href="#pv-logseq" data-cat="app">Logseq</a><a href="#pv-microsoft-edge" data-cat="browser">Microsoft Edge</a><a href="#pv-mintty" data-cat="terminal">mintty</a><a href="#pv-neovim" data-cat="editor">Neovim</a><a href="#pv-notepad" data-cat="editor">Notepad++</a><a href="#pv-obsidian" data-cat="app">Obsidian</a><a href="#pv-putty" data-cat="terminal">PuTTY</a><a href="#pv-pygments" data-cat="web">Pygments</a><a href="#pv-raycast" data-cat="app">Raycast</a><a href="#pv-rootshell" data-cat="terminal">rootshell</a><a href="#pv-shiki" data-cat="web">Shiki</a><a href="#pv-slack" data-cat="app">Slack</a><a href="#pv-spicetify" data-cat="app">Spicetify</a><a href="#pv-starship" data-cat="shell">Starship</a><a href="#pv-sublime-text" data-cat="editor">Sublime Text</a><a href="#pv-terminal-macos" data-cat="terminal">Terminal (macOS)</a><a href="#pv-terminator" data-cat="terminal">Terminator</a><a href="#pv-termite" data-cat="terminal">Termite</a><a href="#pv-tilix" data-cat="terminal">Tilix</a><a href="#pv-tmux" data-cat="shell">tmux</a><a href="#pv-typora" data-cat="app">Typora</a><a href="#pv-vim" data-cat="editor">Vim</a><a href="#pv-vivaldi" data-cat="browser">Vivaldi</a><a href="#pv-vscodium" data-cat="editor">VSCodium</a><a href="#pv-warp" data-cat="terminal">Warp</a><a href="#pv-wezterm" data-cat="terminal">WezTerm</a><a href="#pv-windows-terminal" data-cat="terminal">Windows Terminal</a><a href="#pv-xfce-terminal" data-cat="terminal">Xfce Terminal</a><a href="#pv-xresources" data-cat="shell">Xresources</a><a href="#pv-yazi" data-cat="shell">Yazi</a><a href="#pv-zed" data-cat="editor">Zed</a><a href="#pv-zellij" data-cat="shell">Zellij</a><a href="#pv-zsh" data-cat="shell">zsh</a></nav>
+  <div class="grid stage">
+<article class="frame pv editor" id="pv-neovim" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>Neovim</h3><span class="kind">editor</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="k">local</span> <span class="f">M</span> = {}
 <span class="k">function</span> M.<span class="f">setup</span>(opts)
   vim.<span class="f">cmd</span>(<span class="s">"colorscheme kvile"</span>)
 <span class="k">end</span></pre><div class="line"><b class="pill">NORMAL</b><span>kvile.lua</span><span class="r">utf-8  4:12</span></div></span></div>
 </article>
-<article class="frame pv cli" id="pv-claude-code">
-  <header><span class="dot" aria-hidden="true"></span><h3>Claude Code</h3><span class="kind">cli</span></header>
-  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#9679;</span> Read(<span class="b">schedule.ts</span>)
-<span class="diff del">- if (hours &gt; 12)</span>
-<span class="diff add">+ if (hours &gt; MAX_HOURS)</span></pre><div class="box">&gt; add a break reminder</div></span></div>
-</article>
-<article class="frame pv terminal" id="pv-ghostty">
+<article class="frame pv terminal" id="pv-ghostty" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Ghostty</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">~/kvile</span> <span class="dim">on</span> <span class="p">main</span>
 <span class="g">&#10095;</span> git status -s
  <span class="y">M</span> ports/xcode/README.md
 <span class="g">&#63;&#63;</span> ports/dank-linux/</pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-alacritty">
-  <header><span class="dot" aria-hidden="true"></span><h3>Alacritty</h3><span class="kind">terminal</span></header>
-  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#10095;</span> ls ports
-<span class="b">alacritty/</span> <span class="b">ghostty/</span> <span class="b">kitty/</span>
-<span class="b">neovim/</span>    <span class="b">vscode/</span>  <span class="b">xcode/</span>
-README.md</pre></span></div>
-</article>
-<article class="frame pv terminal" id="pv-wezterm">
+<article class="frame pv terminal" id="pv-wezterm" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>WezTerm</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="dim">CPU</span> <span class="g">||||||||</span><span class="y">||</span><span class="dim">.......</span> <span class="n">34%</span>
 <span class="dim">MEM</span> <span class="b">|||||||</span><span class="dim">.........</span> <span class="n">1.8G</span>
 <span class="dim">NET</span> <span class="p">|||</span><span class="dim">............</span> <span class="n">12M</span></pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-iterm2">
+<article class="frame pv terminal" id="pv-iterm2" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>iTerm2</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><div class="tabs"><span class="tab on">zsh</span><span class="tab">ssh</span></div><pre><span class="g">&#10095;</span> docker ps
 <span class="dim">NAME     STATUS</span>
 web      <span class="g">Up 2 hours</span>
 db       <span class="g">Up 2 hours</span></pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-windows-terminal">
+<article class="frame pv terminal" id="pv-windows-terminal" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Windows Terminal</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><div class="tabs"><span class="tab on">PowerShell</span><span class="tab">Ubuntu</span></div><pre><span class="b">PS C:\kvile&gt;</span> npm test
 <span class="g">&#10003;</span> palette <span class="dim">(14 tests)</span>
 <span class="g">&#10003;</span> contrast <span class="dim">(31 tests)</span></pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-terminal-macos">
+<article class="frame pv terminal" id="pv-terminal-macos" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Terminal (macOS)</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><pre>ctp@mac kvile % <span class="f">printenv</span>
 <span class="sw"><i style="background:var(--error)"></i><i style="background:var(--string)"></i><i style="background:var(--constant)"></i><i style="background:var(--function)"></i><i style="background:var(--keyword)"></i><i style="background:var(--type)"></i><i style="background:var(--number)"></i><i style="background:var(--special)"></i></span>
 <span class="dim">TERM=xterm-256color</span></pre></span></div>
 </article>
-<article class="frame pv shell" id="pv-fish">
+<article class="frame pv shell" id="pv-fish" data-cat="shell">
   <header><span class="dot" aria-hidden="true"></span><h3>fish</h3><span class="kind">shell</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">~/kvile</span> <span class="g">git</span> <span class="p">commit</span> -m <span class="s">"calm"</span>
 <span class="b">~/kvile</span> <span class="e">gti</span> <span class="dim">status</span>
 <span class="dim">fish: Unknown command: gti</span></pre></span></div>
 </article>
-<article class="frame pv shell" id="pv-zsh">
+<article class="frame pv shell" id="pv-zsh" data-cat="shell">
   <header><span class="dot" aria-hidden="true"></span><h3>zsh</h3><span class="kind">shell</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">ls</span> -la
 <span class="b">drwxr-xr-x</span> <span class="b">themes</span>
 <span class="g">-rwxr-xr-x</span> <span class="g">install.sh</span>
 <span class="sel">&#9656; kvile-natt.zsh</span></pre></span></div>
 </article>
-<article class="frame pv desktop" id="pv-dank-linux">
+<article class="frame pv desktop" id="pv-dank-linux" data-cat="app">
   <header><span class="dot" aria-hidden="true"></span><h3>Dank Linux</h3><span class="kind">desktop</span></header>
   <div class="tile"><span class="mock wall-bg" aria-hidden="true"><div class="dock"><span class="dots"><i class="on"></i><i></i><i></i></span><b>22:56</b><span class="pillrow"><em>Wi-Fi</em><em>74%</em></span></div><div class="float"><span>Calm</span><span>Focus</span></div></span></div>
 </article>
-<article class="frame pv browser" id="pv-google-chrome">
+<article class="frame pv browser" id="pv-google-chrome" data-cat="browser">
   <header><span class="dot" aria-hidden="true"></span><h3>Google Chrome</h3><span class="kind">browser</span></header>
   <div class="tile"><span class="mock wall-bg" aria-hidden="true"><div class="chrome"><span class="tab on">New Tab</span><span class="tab">docs</span></div><div class="omni">kvile.dev</div></span></div>
 </article>
-<article class="frame pv browser" id="pv-helium">
+<article class="frame pv browser" id="pv-helium" data-cat="browser">
   <header><span class="dot" aria-hidden="true"></span><h3>Helium</h3><span class="kind">browser</span></header>
   <div class="tile"><span class="mock wall-bg" aria-hidden="true"><div class="chrome"><span class="tab on">New Tab</span><span class="tab">docs</span></div><div class="omni">kvile.dev</div></span></div>
 </article>
-<article class="frame pv browser" id="pv-brave">
+<article class="frame pv browser" id="pv-brave" data-cat="browser">
   <header><span class="dot" aria-hidden="true"></span><h3>Brave</h3><span class="kind">browser</span></header>
   <div class="tile"><span class="mock wall-bg" aria-hidden="true"><div class="chrome"><span class="tab on">New Tab</span><span class="tab">docs</span></div><div class="omni">kvile.dev</div></span></div>
 </article>
-<article class="frame pv browser" id="pv-microsoft-edge">
+<article class="frame pv browser" id="pv-microsoft-edge" data-cat="browser">
   <header><span class="dot" aria-hidden="true"></span><h3>Microsoft Edge</h3><span class="kind">browser</span></header>
   <div class="tile"><span class="mock wall-bg" aria-hidden="true"><div class="chrome"><span class="tab on">New Tab</span><span class="tab">docs</span></div><div class="omni">kvile.dev</div></span></div>
 </article>
-<article class="frame pv browser" id="pv-vivaldi">
+<article class="frame pv browser" id="pv-vivaldi" data-cat="browser">
   <header><span class="dot" aria-hidden="true"></span><h3>Vivaldi</h3><span class="kind">browser</span></header>
   <div class="tile"><span class="mock wall-bg side" aria-hidden="true"><div class="chrome"><span class="rail"></span><span class="tab on">New Tab</span><span class="tab">docs</span></div><div class="omni">kvile.dev</div></span></div>
 </article>
-<article class="frame pv terminal" id="pv-gnome-terminal">
+<article class="frame pv terminal" id="pv-gnome-terminal" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>GNOME Terminal</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#10095;</span> sudo apt update
 <span class="g">Get:1</span> security.ubuntu.com
 <span class="y">Reading</span> package lists... <span class="g">Done</span></pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-rootshell">
+<article class="frame pv terminal" id="pv-rootshell" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>rootshell</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#10095;</span> ssh pi@home
 <span class="dim">Last login: Fri</span>
 <span class="b">pi@home</span>:~$ uptime
  up 41 days</pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-konsole">
+<article class="frame pv terminal" id="pv-konsole" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Konsole</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><div class="tabs"><span class="tab on">Shell</span><span class="tab">Build</span></div><span class="g">&#10095;</span> make -j8
 <span class="g">[ 62%]</span> Building kvile.o
 <span class="g">[100%]</span> Built target kvile</pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-xfce-terminal">
+<article class="frame pv terminal" id="pv-xfce-terminal" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Xfce Terminal</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#10095;</span> df -h /
 <span class="dim">Size  Used  Avail</span>
  94G   31G   <span class="g">58G</span></pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-tilix">
+<article class="frame pv terminal" id="pv-tilix" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Tilix</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#10095;</span> git log --oneline
 <span class="y">a3f9c2d</span> calm the number color
 <span class="y">7be1044</span> add dusk variant</pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-terminator">
+<article class="frame pv terminal" id="pv-terminator" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Terminator</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">~/kvile</span> $ grep -rn "TODO" .
 <span class="p">palette.js</span>:<span class="g">42</span>: <span class="m">TODO</span> tune chroma
 <span class="dim">1 match</span></pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-putty">
+<article class="frame pv terminal" id="pv-putty" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>PuTTY</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="dim">login as:</span> deploy
 <span class="b">deploy@srv</span>:~$ systemctl status
 <span class="g">&#9679;</span> kvile.service <span class="g">active</span></pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-mintty">
+<article class="frame pv terminal" id="pv-mintty" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>mintty</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">$</span> git status
 On branch <span class="p">main</span>
 <span class="g">nothing to commit</span></pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-hyper">
+<article class="frame pv terminal" id="pv-hyper" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Hyper</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><div class="tabs"><span class="tab on">zsh</span></div><span class="b">&#9650;</span> npm run dev
 <span class="g">ready</span> - started on <span class="n">3000</span>
 <span class="dim">compiled in 212ms</span></pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-termite">
+<article class="frame pv terminal" id="pv-termite" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Termite</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#10095;</span> ls -F
 <span class="b">src/</span>  <span class="b">docs/</span>  <span class="g">run.sh*</span>
 LICENSE  README.md</pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-guake">
+<article class="frame pv terminal" id="pv-guake" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Guake</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#10095;</span> htop
 <span class="dim">PID  CPU%</span>
 <span class="n">412</span>  <span class="g">3.1</span>  node
 <span class="n">977</span>  <span class="y">12.4</span> kvile</pre></span></div>
 </article>
-<article class="frame pv terminal" id="pv-warp">
+<article class="frame pv terminal" id="pv-warp" data-cat="terminal">
   <header><span class="dot" aria-hidden="true"></span><h3>Warp</h3><span class="kind">terminal</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="sel">&#10095; deploy staging</span>
 <span class="g">&#10003;</span> built in 8s
 <span class="g">&#10003;</span> live at <span class="b">staging.kvile.dev</span></pre></span></div>
 </article>
-<article class="frame pv editor" id="pv-vim">
+<article class="frame pv editor" id="pv-vim" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>Vim</h3><span class="kind">editor</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="k">function</span>! <span class="f">Rest</span>()
   <span class="k">echo</span> <span class="s">"take a break"</span>
 <span class="k">endfunction</span></pre></span></div>
 </article>
-<article class="frame pv editor" id="pv-emacs">
+<article class="frame pv editor" id="pv-emacs" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>Emacs</h3><span class="kind">editor</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre>(<span class="k">defun</span> <span class="f">kvile-rest</span> ()
   (<span class="f">message</span> <span class="s">"take a break"</span>))
 <span class="m">;; calm by default</span></pre></span></div>
 </article>
-<article class="frame pv editor" id="pv-sublime-text">
+<article class="frame pv editor" id="pv-sublime-text" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>Sublime Text</h3><span class="kind">editor</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><div class="tabs"><span class="tab on">rest.py</span></div><span class="k">def</span> <span class="f">rest</span>(hours: <span class="t">int</span>):
     <span class="k">return</span> hours &lt; <span class="n">8</span></pre></span></div>
 </article>
-<article class="frame pv editor" id="pv-jetbrains-ides">
+<article class="frame pv editor" id="pv-jetbrains-ides" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>JetBrains IDEs</h3><span class="kind">editor</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="k">fun</span> <span class="f">rest</span>(hours: <span class="t">Int</span>) =
   hours &lt; <span class="c">MAX</span>
 <span class="m">// IntelliJ, WebStorm, PyCharm...</span></pre></span></div>
 </article>
-<article class="frame pv editor" id="pv-notepad">
+<article class="frame pv editor" id="pv-notepad" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>Notepad++</h3><span class="kind">editor</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><div class="tabs"><span class="tab on">rest.js</span></div><span class="k">const</span> max = <span class="n">8</span>;
 <span class="k">if</span> (h &gt; max) <span class="f">stop</span>();</pre></span></div>
 </article>
-<article class="frame pv editor" id="pv-gedit">
+<article class="frame pv editor" id="pv-gedit" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>gedit</h3><span class="kind">editor</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="k">#include</span> <span class="s">&lt;stdio.h&gt;</span>
 <span class="t">int</span> <span class="f">main</span>(<span class="t">void</span>) {
   <span class="f">puts</span>(<span class="s">"rest"</span>);
 }</pre></span></div>
 </article>
-<article class="frame pv editor" id="pv-helix">
+<article class="frame pv editor" id="pv-helix" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>Helix</h3><span class="kind">editor</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="k">fn</span> <span class="f">rest</span>(h: <span class="t">u8</span>) -&gt; <span class="t">bool</span> {
     h &lt; <span class="n">8</span>
 }
 <div class="line"><b class="pill">NOR</b><span>rest.rs</span><span class="r">1:12</span></div></pre></span></div>
 </article>
-<article class="frame pv editor" id="pv-zed">
+<article class="frame pv editor" id="pv-zed" data-cat="editor">
   <header><span class="dot" aria-hidden="true"></span><h3>Zed</h3><span class="kind">editor</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><div class="tabs"><span class="tab on">rest.rs</span><span class="tab">lib.rs</span></div><span class="k">pub fn</span> <span class="f">rest</span>(h: <span class="t">u8</span>) {
     <span class="f">println!</span>(<span class="s">"{h}"</span>);
 }</pre></span></div>
 </article>
-<article class="frame pv browser" id="pv-firefox">
+<article class="frame pv browser" id="pv-firefox" data-cat="browser">
   <header><span class="dot" aria-hidden="true"></span><h3>Firefox</h3><span class="kind">browser</span></header>
   <div class="tile"><span class="mock wall-bg" aria-hidden="true"><div class="chrome"><span class="tab on">New Tab</span><span class="tab">docs</span></div><div class="omni">kvile.dev</div></span></div>
 </article>
-<article class="frame pv cli" id="pv-tmux">
+<article class="frame pv cli" id="pv-tmux" data-cat="shell">
   <header><span class="dot" aria-hidden="true"></span><h3>tmux</h3><span class="kind">cli</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#10095;</span> nvim
 <span class="dim">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</span>
 <div class="line"><b class="pill">0</b><span>1:vim*</span><span>2:zsh</span><span class="r">22:56</span></div></pre></span></div>
 </article>
-<article class="frame pv cli" id="pv-zellij">
+<article class="frame pv cli" id="pv-zellij" data-cat="shell">
   <header><span class="dot" aria-hidden="true"></span><h3>Zellij</h3><span class="kind">cli</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="sel"> Tab #1 </span>
 <span class="g">&#10095;</span> cargo test
 <span class="g">test result: ok.</span> 14 passed</pre></span></div>
 </article>
-<article class="frame pv cli" id="pv-yazi">
+<article class="frame pv cli" id="pv-yazi" data-cat="shell">
   <header><span class="dot" aria-hidden="true"></span><h3>Yazi</h3><span class="kind">cli</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="sel b">&#9656; ports/</span>
   <span class="b">wallpapers/</span>
   <span class="g">install.sh</span>
   README.md</pre></span></div>
 </article>
-<article class="frame pv cli" id="pv-starship">
+<article class="frame pv cli" id="pv-starship" data-cat="shell">
   <header><span class="dot" aria-hidden="true"></span><h3>Starship</h3><span class="kind">cli</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">~/kvile</span> on <span class="p">main</span> <span class="y">[!2]</span> via <span class="g">node 22</span>
 <span class="g">&#10095;</span> <span class="dim">took 1.2s</span></pre></span></div>
 </article>
-<article class="frame pv cli" id="pv-lazygit">
+<article class="frame pv cli" id="pv-lazygit" data-cat="shell">
   <header><span class="dot" aria-hidden="true"></span><h3>lazygit</h3><span class="kind">cli</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">Files</span>  <span class="dim">Branches  Commits</span>
 <span class="y"> M</span> README.md
 <span class="g">A </span> font.mjs
 <span class="r">??</span> notes.txt</pre></span></div>
 </article>
-<article class="frame pv cli" id="pv-dircolors">
-  <header><span class="dot" aria-hidden="true"></span><h3>dircolors</h3><span class="kind">cli</span></header>
-  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">drwxr-xr-x</span> <span class="b">src</span>
-<span class="g">-rwxr-xr-x</span> <span class="g">build.sh</span>
-<span class="cy">lrwxrwxrwx</span> <span class="cy">latest</span>
--rw-r--r-- notes.md</pre></span></div>
-</article>
-<article class="frame pv cli" id="pv-xresources">
+<article class="frame pv cli" id="pv-xresources" data-cat="shell">
   <header><span class="dot" aria-hidden="true"></span><h3>Xresources</h3><span class="kind">cli</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="dim">! xterm, urxvt</span>
 *.background: <span class="y">#0d151b</span>
 *.foreground: <span class="y">#d1d8df</span>
 *.color4:     <span class="b">#57a3f7</span></pre></span></div>
 </article>
-<article class="frame pv app" id="pv-slack">
+<article class="frame pv app" id="pv-slack" data-cat="app">
   <header><span class="dot" aria-hidden="true"></span><h3>Slack</h3><span class="kind">app</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">#design</span>
 <span class="p">mira</span> <span class="dim">10:41</span> new palette is live
 <span class="g">&#10003;</span> <span class="dim">3 replies</span></pre></span></div>
 </article>
-<article class="frame pv app" id="pv-insomnia">
+<article class="frame pv app" id="pv-insomnia" data-cat="app">
   <header><span class="dot" aria-hidden="true"></span><h3>Insomnia</h3><span class="kind">app</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">GET</span>  /api/themes
 <span class="n">200 OK</span> <span class="dim">42 ms</span>
 { <span class="s">"name"</span>: <span class="s">"Kvile"</span> }</pre></span></div>
 </article>
-<article class="frame pv app" id="pv-obsidian">
+<article class="frame pv app" id="pv-obsidian" data-cat="app">
   <header><span class="dot" aria-hidden="true"></span><h3>Obsidian</h3><span class="kind">app</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b"># Notes on rest</span>
 - <span class="p">[[calm]]</span> palette
 - <span class="g">#design</span> <span class="y">==highlight==</span></pre></span></div>
 </article>
-<article class="frame pv web" id="pv-highlight-js">
+<article class="frame pv editor" id="pv-cursor" data-cat="editor">
+  <header><span class="dot" aria-hidden="true"></span><h3>Cursor</h3><span class="kind">editor</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><div class="tabs"><span class="tab on">rest.ts</span></div><span class="k">export const</span> <span class="f">rest</span> = (h: <span class="t">number</span>) =&gt;
+  h &lt; <span class="n">8</span>;</pre></span></div>
+</article>
+<article class="frame pv editor" id="pv-devin-desktop" data-cat="editor">
+  <header><span class="dot" aria-hidden="true"></span><h3>Devin Desktop</h3><span class="kind">editor</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><div class="tabs"><span class="tab on">rest.py</span></div><span class="k">def</span> <span class="f">rest</span>(h: <span class="t">int</span>):
+    <span class="k">return</span> h &lt; <span class="n">8</span></pre></span></div>
+</article>
+<article class="frame pv editor" id="pv-vscodium" data-cat="editor">
+  <header><span class="dot" aria-hidden="true"></span><h3>VSCodium</h3><span class="kind">editor</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><div class="tabs"><span class="tab on">rest.go</span></div><span class="k">func</span> <span class="f">rest</span>(h <span class="t">int</span>) <span class="t">bool</span> {
+    <span class="k">return</span> h &lt; <span class="n">8</span>
+}</pre></span></div>
+</article>
+<article class="frame pv cli" id="pv-btop" data-cat="shell">
+  <header><span class="dot" aria-hidden="true"></span><h3>btop</h3><span class="kind">cli</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">cpu</span> <span class="g">&#9602;&#9603;&#9605;&#9603;&#9602;</span> <span class="n">23%</span>
+<span class="b">mem</span> <span class="y">&#9608;&#9608;&#9608;&#9608;</span><span class="dim">&#9617;&#9617;</span> <span class="n">61%</span>
+<span class="b">net</span> <span class="p">&#9650;</span> 1.2M <span class="c">&#9660;</span> 4.8M</pre></span></div>
+</article>
+<article class="frame pv app" id="pv-raycast" data-cat="app">
+  <header><span class="dot" aria-hidden="true"></span><h3>Raycast</h3><span class="kind">app</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="sel">&#8981; switch variant</span>
+<span class="b">Kvile Natt</span> <span class="dim">theme</span>
+<span class="b">Kvile Dag</span> <span class="dim">theme</span></pre></span></div>
+</article>
+<article class="frame pv app" id="pv-spicetify" data-cat="app">
+  <header><span class="dot" aria-hidden="true"></span><h3>Spicetify</h3><span class="kind">app</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="g">&#9654;</span> Evening Focus
+<span class="dim">Kvile Natt</span>
+<span class="g">&#9473;&#9473;&#9473;&#9473;</span><span class="dim">&#9473;&#9473;&#9473;&#9473;</span></pre></span></div>
+</article>
+<article class="frame pv app" id="pv-discord" data-cat="app">
+  <header><span class="dot" aria-hidden="true"></span><h3>Discord</h3><span class="kind">app</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b">#general</span>
+<span class="p">sam</span> <span class="dim">09:12</span> shipped the theme
+<span class="g">&#10003;</span> <span class="dim">4 reactions</span></pre></span></div>
+</article>
+<article class="frame pv app" id="pv-logseq" data-cat="app">
+  <header><span class="dot" aria-hidden="true"></span><h3>Logseq</h3><span class="kind">app</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre>- <span class="p">[[Rest]]</span> and focus
+  - <span class="g">TODO</span> take a walk
+  - <span class="y">==calm==</span> <span class="dim">#design</span></pre></span></div>
+</article>
+<article class="frame pv app" id="pv-typora" data-cat="app">
+  <header><span class="dot" aria-hidden="true"></span><h3>Typora</h3><span class="kind">app</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="b"># Notes on rest</span>
+A <span class="p">calm</span> palette with
+<span class="k">`inline code`</span> and links</pre></span></div>
+</article>
+<article class="frame pv web" id="pv-pygments" data-cat="web">
+  <header><span class="dot" aria-hidden="true"></span><h3>Pygments</h3><span class="kind">web</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="k">def</span> <span class="f">rest</span>(h: <span class="t">int</span>):
+    <span class="k">return</span> <span class="s">"ok"</span> <span class="k">if</span> h &lt; <span class="n">8</span></pre></span></div>
+</article>
+<article class="frame pv web" id="pv-shiki" data-cat="web">
+  <header><span class="dot" aria-hidden="true"></span><h3>Shiki</h3><span class="kind">web</span></header>
+  <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="k">const</span> <span class="f">html</span> = <span class="k">await</span> <span class="f">codeToHtml</span>(
+  code, { theme: <span class="s">"kvile-natt"</span> })</pre></span></div>
+</article>
+<article class="frame pv web" id="pv-highlight-js" data-cat="web">
   <header><span class="dot" aria-hidden="true"></span><h3>highlight.js</h3><span class="kind">web</span></header>
   <div class="tile"><span class="mock " aria-hidden="true"><pre><span class="k">const</span> <span class="f">rest</span> = (h) =&gt;
   h &lt; <span class="n">8</span> ? <span class="s">"ok"</span> : <span class="s">"stop"</span>;</pre></span></div>
 </article>
-  </div>
+  </div></section>
 </div></section>
 
 <section class="pal" id="palette"><div class="wrap">
@@ -647,7 +736,7 @@ LICENSE  README.md</pre></span></div>
   <div class="facts">
     <div><h3>Checked for contrast</h3><p>Text and accents are measured against their background in every variant.</p></div>
     <div><h3>Checked for color vision</h3><p>The accents stay distinct under deuteranopia, protanopia and tritanopia.</p></div>
-    <div><h3>One source</h3><p>All 52 apps are generated from a single palette file, so a change reaches every app at once.</p></div>
+    <div><h3>One source</h3><p>All 64 apps are generated from a single palette file, so a change reaches every app at once.</p></div>
   </div>
   <p class="sub"><a href="palette.html">Palette and accessibility details</a></p>
 </div></section>
@@ -669,8 +758,8 @@ LICENSE  README.md</pre></span></div>
   </div>
 </div></section>
 
-<section class="book" id="book"><div class="wrap book-grid">
-  <button type="button" class="bk-cover rd" data-goatcounter-click="read-book-cover" data-reader aria-label="Read the book online"><img src="book/cover-t.webp" width="520" height="733" alt="Cover of the e-book Color that lets your eyes rest" loading="lazy" decoding="async"><span class="bk-hint">Read online</span></button>
+<section class="book" id="books"><div class="wrap book-grid">
+  <button type="button" class="bk-cover rd" data-goatcounter-click="read-book-cover" data-reader aria-label="Read the book online"><img src="books/cover-t.webp" width="520" height="733" alt="Cover of the e-book Color that lets your eyes rest" loading="lazy" decoding="async"><span class="bk-hint">Read online</span></button>
   <div class="bk-text">
     <p class="bk-eyebrow">Free e-book &middot; 60 pages</p>
     <h2>The science behind the calm.</h2>
@@ -682,14 +771,37 @@ LICENSE  README.md</pre></span></div>
       <li>Color vision deficiency: simulation, distance checks and the tuning that keeps eight syntax colors apart</li>
       <li>Every decision and its limits, plus a checklist and working code</li>
     </ul>
-    <div class="cta"><button type="button" class="btn main" data-goatcounter-click="read-book-button" data-reader>Read online</button><a class="btn ghost" href="book/Kvile-Color-Theory-for-Screens.pdf" data-goatcounter-click="download-book-pdf" download>Download PDF</a><a class="btn ghost" href="book/Kvile-Color-Theory-for-Screens.epub" data-goatcounter-click="download-book-epub" download>Download EPUB</a></div>
+    <div class="cta"><button type="button" class="btn main" data-goatcounter-click="read-book-button" data-reader>Read online</button><a class="btn ghost" href="books/Kvile-Color-Theory-for-Screens.pdf" data-goatcounter-click="download-book-pdf" download>Download PDF</a><a class="btn ghost" href="books/Kvile-Color-Theory-for-Screens.epub" data-goatcounter-click="download-book-epub" download>Download EPUB</a></div>
     <p class="bk-note">Read it in your browser, or take it along as PDF (0.7 MB) or EPUB (0.6 MB) for Apple Books, Kobo, Kindle (via Send to Kindle) and most readers. Free, no sign-up. <a href="#early">Get the early bird, $39</a></p>
   </div>
   <div class="bk-look" aria-label="Look inside the book">
-    <button type="button" class="pg" data-gallery="book" data-i="0" aria-label="Open: Book page: HSL lightness is not perceived brightness"><img src="book/page-hsl-t.webp" width="520" height="733" alt="Book page: HSL lightness is not perceived brightness" loading="lazy" decoding="async"></button>
-    <button type="button" class="pg" data-gallery="book" data-i="1" aria-label="Open: Book page: the eight accent colors under three kinds of color vision deficiency"><img src="book/page-cvd-t.webp" width="520" height="733" alt="Book page: the eight accent colors under three kinds of color vision deficiency" loading="lazy" decoding="async"></button>
-    <button type="button" class="pg" data-gallery="book" data-i="2" aria-label="Open: Book page: closest pair of accents before and after tuning"><img src="book/page-anneal-t.webp" width="520" height="733" alt="Book page: closest pair of accents before and after tuning" loading="lazy" decoding="async"></button>
-    <button type="button" class="pg" data-gallery="book" data-i="3" aria-label="Open: Book page: one code sample in all four Kvile variants"><img src="book/page-code-t.webp" width="520" height="733" alt="Book page: one code sample in all four Kvile variants" loading="lazy" decoding="async"></button>
+    <button type="button" class="pg" data-gallery="book" data-i="0" aria-label="Open: Book page: HSL lightness is not perceived brightness"><img src="books/page-hsl-t.webp" width="520" height="733" alt="Book page: HSL lightness is not perceived brightness" loading="lazy" decoding="async"></button>
+    <button type="button" class="pg" data-gallery="book" data-i="1" aria-label="Open: Book page: the eight accent colors under three kinds of color vision deficiency"><img src="books/page-cvd-t.webp" width="520" height="733" alt="Book page: the eight accent colors under three kinds of color vision deficiency" loading="lazy" decoding="async"></button>
+    <button type="button" class="pg" data-gallery="book" data-i="2" aria-label="Open: Book page: closest pair of accents before and after tuning"><img src="books/page-anneal-t.webp" width="520" height="733" alt="Book page: closest pair of accents before and after tuning" loading="lazy" decoding="async"></button>
+    <button type="button" class="pg" data-gallery="book" data-i="3" aria-label="Open: Book page: one code sample in all four Kvile variants"><img src="books/page-code-t.webp" width="520" height="733" alt="Book page: one code sample in all four Kvile variants" loading="lazy" decoding="async"></button>
+  </div>
+</div></section>
+<section class="book bk2" id="type-book"><div class="wrap book-grid">
+  <a class="bk-cover" href="books/Kvile-Type-for-Code.pdf" data-goatcounter-click="open-typebook-cover" aria-label="Open the e-book Type for code (PDF)"><img src="books/type-cover-t.webp" width="520" height="734" alt="Cover of the e-book Type for code" loading="lazy" decoding="async"></a>
+  <div class="bk-text">
+    <p class="bk-eyebrow">New free e-book &middot; 37 pages</p>
+    <h2>Which font should your code wear?</h2>
+    <p class="sub">Eight open-source code fonts, measured instead of guessed. Which one fits more on a line, which one keeps its shape at small sizes, and how each looks in the four Kvile variants.</p>
+    <ul class="bk-list">
+      <li>Eight fonts measured: width, x-height, line height and weight steps</li>
+      <li>What the research says about reading code, and what it does not</li>
+      <li>Size, line height and spacing that match your screen</li>
+      <li>Ligatures, italics and bold, and which fonts get them right</li>
+      <li>Licenses, where to get each font, and ready settings for your editor and terminal</li>
+    </ul>
+    <div class="cta"><a class="btn main" href="books/Kvile-Type-for-Code.pdf" data-goatcounter-click="download-typebook-pdf" download>Download PDF</a><a class="btn ghost" href="books/Kvile-Type-for-Code.epub" data-goatcounter-click="download-typebook-epub" download>Download EPUB</a></div>
+    <p class="bk-note">PDF (0.8 MB) or EPUB (0.9 MB). Free, no sign-up. <a href="#books">Also free: the color theory book</a></p>
+  </div>
+  <div class="bk-look" aria-label="Look inside the book">
+    <button type="button" class="pg" data-gallery="typebook" data-i="0" aria-label="Open: Book page: line height and glyph width of eight open-source code fonts, measured"><img src="books/type-page-measure-t.webp" width="520" height="734" alt="Book page: line height and glyph width of eight open-source code fonts, measured" loading="lazy" decoding="async"></button>
+    <button type="button" class="pg" data-gallery="typebook" data-i="1" aria-label="Open: Book page: one code sample in eight fonts, in Kvile Natt colors"><img src="books/type-page-eight-t.webp" width="520" height="734" alt="Book page: one code sample in eight fonts, in Kvile Natt colors" loading="lazy" decoding="async"></button>
+    <button type="button" class="pg" data-gallery="typebook" data-i="2" aria-label="Open: Book page: one font in all four Kvile variants"><img src="books/type-page-variants-t.webp" width="520" height="734" alt="Book page: one font in all four Kvile variants" loading="lazy" decoding="async"></button>
+    <button type="button" class="pg" data-gallery="typebook" data-i="3" aria-label="Open: Book page: the recommended font and settings for editor and terminal"><img src="books/type-page-setup-t.webp" width="520" height="734" alt="Book page: the recommended font and settings for editor and terminal" loading="lazy" decoding="async"></button>
   </div>
 </div></section>
 
@@ -700,11 +812,12 @@ LICENSE  README.md</pre></span></div>
   <div class="deal">
     <div class="deal-main">
       <h3>Kvile early bird</h3>
-      <p class="deal-price"><span>$39</span><em>one time</em></p>
+      <p class="deal-price"><s>$79</s><span>$39</span><em>one time</em></p>
       <ul class="ticks">
         <li>All four variants: Natt, Skumring, Dag and Kontrast</li>
-        <li>All 52 apps, from editors to command-line tools</li>
+        <li>All 64 apps, from editors to command-line tools</li>
         <li>Wallpapers in 14 sizes for every variant</li>
+        <li>Both e-books in the download too: color for screens and type for code, as PDF and EPUB</li>
         <li>Every future update, no subscription</li>
       </ul>
       <a class="btn main xl block" href="https://asconix.lemonsqueezy.com/checkout/buy/35bfd729-6815-481e-844d-d1baabd27918" data-goatcounter-click="buy-offer">Get the early bird price, $39</a>
@@ -714,17 +827,17 @@ LICENSE  README.md</pre></span></div>
       <h3>Free</h3>
       <p class="price">$0</p>
       <ul>
-        <li>Kvile Natt for the most used apps: VS Code, Neovim, Terminal, iTerm2, Ghostty and Xcode</li>
+        <li>Kvile Natt for eleven apps: VS Code, Neovim, Terminal, iTerm2, Ghostty, Xcode, btop, git, bat, Pygments and Shiki</li>
         <li>The Natt wallpapers</li>
-        <li>The free e-book, to read online or download</li>
+        <li>Two free e-books: color for screens, and type for code</li>
       </ul>
-      <a class="btn main" href="download/Kvile-Natt-Free-1.0.0.zip" data-goatcounter-click="download-free-pack" download>Download the free pack</a><p class="deal-note" style="text-align:left">ZIP, 4.4 MB. No sign-up.</p>
-      <a class="btn ghost" href="#book" style="margin-top:12px">Get the free e-book</a>
+      <a class="btn main" href="download/Kvile-Natt-Free-1.0.0.zip" data-goatcounter-click="download-free-pack" download>Download the free pack</a><p class="deal-note" style="text-align:left">ZIP, 5.8 MB. No sign-up.</p>
+      <a class="btn ghost" href="#books" style="margin-top:12px">Get the free e-books</a>
     </div>
   </div>
   <p class="sub"><a href="palette.html">Palette and accessibility details</a></p>
 </div></section>
-<div class="buy-bar" id="buybar"><span><b>Early bird $39</b> &middot; all 52 apps</span><a class="btn main" href="https://asconix.lemonsqueezy.com/checkout/buy/35bfd729-6815-481e-844d-d1baabd27918" data-goatcounter-click="buy-mobilebar">Get it</a></div>
+<div class="buy-bar" id="buybar"><span><b>Early bird $39</b> <s>$79</s> &middot; all 64 apps</span><a class="btn main" href="https://asconix.lemonsqueezy.com/checkout/buy/35bfd729-6815-481e-844d-d1baabd27918" data-goatcounter-click="buy-mobilebar">Get it</a></div>
 </main>
 
 <dialog id="lb" aria-label="Screenshot viewer">
@@ -733,8 +846,8 @@ LICENSE  README.md</pre></span></div>
   <figure><img alt=""><figcaption></figcaption></figure>
   <button type="button" class="lb-nav next" aria-label="Next screenshot">&#8250;</button>
 </dialog>
-<script type="application/json" id="galleries">{"bat-natt":[{"src":"screenshots/bat-natt-01.webp","w":1804,"h":1257,"alt":"bat in Kvile Natt, screenshot 1"},{"src":"screenshots/bat-natt-02.webp","w":1804,"h":1257,"alt":"bat in Kvile Natt, screenshot 2"},{"src":"screenshots/bat-natt-03.webp","w":1804,"h":1257,"alt":"bat in Kvile Natt, screenshot 3"}],"bat-skumring":[{"src":"screenshots/bat-skumring-01.webp","w":1804,"h":1257,"alt":"bat in Kvile Skumring, screenshot 1"},{"src":"screenshots/bat-skumring-02.webp","w":1804,"h":1257,"alt":"bat in Kvile Skumring, screenshot 2"},{"src":"screenshots/bat-skumring-03.webp","w":1804,"h":1257,"alt":"bat in Kvile Skumring, screenshot 3"}],"bat-dag":[{"src":"screenshots/bat-dag-01.webp","w":1804,"h":1257,"alt":"bat in Kvile Dag, screenshot 1"},{"src":"screenshots/bat-dag-02.webp","w":1804,"h":1257,"alt":"bat in Kvile Dag, screenshot 2"},{"src":"screenshots/bat-dag-03.webp","w":1804,"h":1257,"alt":"bat in Kvile Dag, screenshot 3"}],"bat-kontrast":[{"src":"screenshots/bat-kontrast-01.webp","w":1804,"h":1257,"alt":"bat in Kvile Kontrast, screenshot 1"},{"src":"screenshots/bat-kontrast-02.webp","w":1804,"h":1257,"alt":"bat in Kvile Kontrast, screenshot 2"},{"src":"screenshots/bat-kontrast-03.webp","w":1804,"h":1257,"alt":"bat in Kvile Kontrast, screenshot 3"}],"kitty-natt":[{"src":"screenshots/kitty-natt-01.webp","w":1498,"h":1063,"alt":"kitty in Kvile Natt, screenshot 1"},{"src":"screenshots/kitty-natt-02.webp","w":1498,"h":1063,"alt":"kitty in Kvile Natt, screenshot 2"}],"kitty-skumring":[{"src":"screenshots/kitty-skumring-01.webp","w":1498,"h":1063,"alt":"kitty in Kvile Skumring, screenshot 1"},{"src":"screenshots/kitty-skumring-02.webp","w":1498,"h":1063,"alt":"kitty in Kvile Skumring, screenshot 2"}],"kitty-dag":[{"src":"screenshots/kitty-dag-01.webp","w":1498,"h":1063,"alt":"kitty in Kvile Dag, screenshot 1"},{"src":"screenshots/kitty-dag-02.webp","w":1498,"h":1063,"alt":"kitty in Kvile Dag, screenshot 2"}],"kitty-kontrast":[{"src":"screenshots/kitty-kontrast-01.webp","w":1498,"h":1063,"alt":"kitty in Kvile Kontrast, screenshot 1"},{"src":"screenshots/kitty-kontrast-02.webp","w":1498,"h":1063,"alt":"kitty in Kvile Kontrast, screenshot 2"}],"xcode-natt":[{"src":"screenshots/xcode-natt-01.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Natt, screenshot 1"},{"src":"screenshots/xcode-natt-02.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Natt, screenshot 2"},{"src":"screenshots/xcode-natt-03.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Natt, screenshot 3"}],"xcode-skumring":[{"src":"screenshots/xcode-skumring-01.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Skumring, screenshot 1"},{"src":"screenshots/xcode-skumring-02.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Skumring, screenshot 2"},{"src":"screenshots/xcode-skumring-03.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Skumring, screenshot 3"}],"xcode-dag":[{"src":"screenshots/xcode-dag-01.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Dag, screenshot 1"},{"src":"screenshots/xcode-dag-02.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Dag, screenshot 2"},{"src":"screenshots/xcode-dag-03.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Dag, screenshot 3"}],"xcode-kontrast":[{"src":"screenshots/xcode-kontrast-01.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Kontrast, screenshot 1"},{"src":"screenshots/xcode-kontrast-02.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Kontrast, screenshot 2"},{"src":"screenshots/xcode-kontrast-03.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Kontrast, screenshot 3"}],"book":[{"src":"book/page-hsl.webp","w":871,"h":1228,"alt":"Book page: HSL lightness is not perceived brightness"},{"src":"book/page-cvd.webp","w":871,"h":1228,"alt":"Book page: the eight accent colors under three kinds of color vision deficiency"},{"src":"book/page-anneal.webp","w":871,"h":1228,"alt":"Book page: closest pair of accents before and after tuning"},{"src":"book/page-code.webp","w":871,"h":1228,"alt":"Book page: one code sample in all four Kvile variants"}]}</script>
-<footer><div class="wrap"><span>Copyright 2026 Christoph Pilka. <a href="#book">Free e-book</a></span><span>Kvile is Norwegian for rest. Privacy-friendly stats, no cookies.</span></div></footer>
+<script type="application/json" id="galleries">{"alacritty-natt":[{"src":"screenshots/alacritty-natt-01.webp","w":1920,"h":1496,"alt":"Alacritty in Kvile Natt: Shell session: ls, git status and git log, screenshot 1","cap":"Alacritty (Kvile Natt) · Shell session: ls, git status and git log"},{"src":"screenshots/alacritty-natt-02.webp","w":1920,"h":1496,"alt":"Alacritty in Kvile Natt: Git history with decorations, screenshot 2","cap":"Alacritty (Kvile Natt) · Git history with decorations"}],"alacritty-skumring":[{"src":"screenshots/alacritty-skumring-01.webp","w":1920,"h":1496,"alt":"Alacritty in Kvile Skumring: Shell session: ls, git status and git log, screenshot 1","cap":"Alacritty (Kvile Skumring) · Shell session: ls, git status and git log"},{"src":"screenshots/alacritty-skumring-02.webp","w":1920,"h":1496,"alt":"Alacritty in Kvile Skumring: Git history with decorations, screenshot 2","cap":"Alacritty (Kvile Skumring) · Git history with decorations"}],"alacritty-dag":[{"src":"screenshots/alacritty-dag-01.webp","w":1920,"h":1496,"alt":"Alacritty in Kvile Dag: Shell session: ls, git status and git log, screenshot 1","cap":"Alacritty (Kvile Dag) · Shell session: ls, git status and git log"},{"src":"screenshots/alacritty-dag-02.webp","w":1920,"h":1496,"alt":"Alacritty in Kvile Dag: Git history with decorations, screenshot 2","cap":"Alacritty (Kvile Dag) · Git history with decorations"}],"alacritty-kontrast":[{"src":"screenshots/alacritty-kontrast-01.webp","w":1922,"h":1510,"alt":"Alacritty in Kvile Kontrast: Shell session: ls, git status and git log, screenshot 1","cap":"Alacritty (Kvile Kontrast) · Shell session: ls, git status and git log"},{"src":"screenshots/alacritty-kontrast-02.webp","w":1920,"h":1496,"alt":"Alacritty in Kvile Kontrast: Git history with decorations, screenshot 2","cap":"Alacritty (Kvile Kontrast) · Git history with decorations"}],"bat-natt":[{"src":"screenshots/bat-natt-01.webp","w":2042,"h":1542,"alt":"bat in Kvile Natt: Kitty (Kvile Natt) · bat showing Rust file, screenshot 1","cap":"bat (Kvile Natt) · Kitty (Kvile Natt) · bat showing Rust file"},{"src":"screenshots/bat-natt-02.webp","w":2042,"h":1542,"alt":"bat in Kvile Natt: Kitty (Kvile Natt) · bat showing TypeScript file, screenshot 2","cap":"bat (Kvile Natt) · Kitty (Kvile Natt) · bat showing TypeScript file"}],"bat-skumring":[{"src":"screenshots/bat-skumring-01.webp","w":2042,"h":1542,"alt":"bat in Kvile Skumring: Kitty (Kvile Skumring) · bat showing Rust file, screenshot 1","cap":"bat (Kvile Skumring) · Kitty (Kvile Skumring) · bat showing Rust file"},{"src":"screenshots/bat-skumring-02.webp","w":2042,"h":1542,"alt":"bat in Kvile Skumring: Kitty (Kvile Skumring) · bat showing TypeScript file, screenshot 2","cap":"bat (Kvile Skumring) · Kitty (Kvile Skumring) · bat showing TypeScript file"}],"bat-dag":[{"src":"screenshots/bat-dag-01.webp","w":2042,"h":1542,"alt":"bat in Kvile Dag: Kitty (Kvile Dag) · bat showing Rust file, screenshot 1","cap":"bat (Kvile Dag) · Kitty (Kvile Dag) · bat showing Rust file"},{"src":"screenshots/bat-dag-02.webp","w":2042,"h":1542,"alt":"bat in Kvile Dag: Kitty (Kvile Dag) · bat showing TypeScript file, screenshot 2","cap":"bat (Kvile Dag) · Kitty (Kvile Dag) · bat showing TypeScript file"}],"bat-kontrast":[{"src":"screenshots/bat-kontrast-01.webp","w":2042,"h":1542,"alt":"bat in Kvile Kontrast: Kitty (Kvile Kontrast) · bat showing Rust file, screenshot 1","cap":"bat (Kvile Kontrast) · Kitty (Kvile Kontrast) · bat showing Rust file"},{"src":"screenshots/bat-kontrast-02.webp","w":2042,"h":1542,"alt":"bat in Kvile Kontrast: Kitty (Kvile Kontrast) · bat showing TypeScript file, screenshot 2","cap":"bat (Kvile Kontrast) · Kitty (Kvile Kontrast) · bat showing TypeScript file"}],"claude-code-natt":[{"src":"screenshots/claude-code-natt-01.webp","w":2042,"h":1542,"alt":"Claude Code in Kvile Natt: Kitty (Kvile Natt) · Git diff on Rust file, screenshot 1","cap":"Claude Code (Kvile Natt) · Kitty (Kvile Natt) · Git diff on Rust file"},{"src":"screenshots/claude-code-natt-02.webp","w":2042,"h":1542,"alt":"Claude Code in Kvile Natt: Kitty (Kvile Natt) · Busy session, screenshot 2","cap":"Claude Code (Kvile Natt) · Kitty (Kvile Natt) · Busy session"}],"claude-code-skumring":[{"src":"screenshots/claude-code-skumring-01.webp","w":2042,"h":1542,"alt":"Claude Code in Kvile Skumring: Kitty (Kvile Skumring) · Git diff on Rust file, screenshot 1","cap":"Claude Code (Kvile Skumring) · Kitty (Kvile Skumring) · Git diff on Rust file"},{"src":"screenshots/claude-code-skumring-02.webp","w":2042,"h":1542,"alt":"Claude Code in Kvile Skumring: Kitty (Kvile Skumring) · Busy session, screenshot 2","cap":"Claude Code (Kvile Skumring) · Kitty (Kvile Skumring) · Busy session"}],"claude-code-dag":[{"src":"screenshots/claude-code-dag-01.webp","w":2042,"h":1542,"alt":"Claude Code in Kvile Dag: Kitty (Kvile Dag) · Git diff on Rust file, screenshot 1","cap":"Claude Code (Kvile Dag) · Kitty (Kvile Dag) · Git diff on Rust file"},{"src":"screenshots/claude-code-dag-02.webp","w":2042,"h":1542,"alt":"Claude Code in Kvile Dag: Kitty (Kvile Dag) · Busy session, screenshot 2","cap":"Claude Code (Kvile Dag) · Kitty (Kvile Dag) · Busy session"}],"claude-code-kontrast":[{"src":"screenshots/claude-code-kontrast-01.webp","w":2042,"h":1542,"alt":"Claude Code in Kvile Kontrast: Kitty (Kvile Kontrast) · Git diff on Rust file, screenshot 1","cap":"Claude Code (Kvile Kontrast) · Kitty (Kvile Kontrast) · Git diff on Rust file"},{"src":"screenshots/claude-code-kontrast-02.webp","w":2042,"h":1542,"alt":"Claude Code in Kvile Kontrast: Kitty (Kvile Kontrast) · Busy session, screenshot 2","cap":"Claude Code (Kvile Kontrast) · Kitty (Kvile Kontrast) · Busy session"}],"dircolors-natt":[{"src":"screenshots/dircolors-natt-01.webp","w":2044,"h":1557,"alt":"dircolors in Kvile Natt: Kitty (Kvile Natt) · gls listing, screenshot 1","cap":"dircolors (Kvile Natt) · Kitty (Kvile Natt) · gls listing"},{"src":"screenshots/dircolors-natt-02.webp","w":2044,"h":1557,"alt":"dircolors in Kvile Natt: Kitty (Kvile Natt) · eza listing, screenshot 2","cap":"dircolors (Kvile Natt) · Kitty (Kvile Natt) · eza listing"}],"dircolors-skumring":[{"src":"screenshots/dircolors-skumring-01.webp","w":2042,"h":1542,"alt":"dircolors in Kvile Skumring: Kitty (Kvile Skumring) · gls listing, screenshot 1","cap":"dircolors (Kvile Skumring) · Kitty (Kvile Skumring) · gls listing"},{"src":"screenshots/dircolors-skumring-02.webp","w":2042,"h":1542,"alt":"dircolors in Kvile Skumring: Kitty (Kvile Skumring) · eza listing, screenshot 2","cap":"dircolors (Kvile Skumring) · Kitty (Kvile Skumring) · eza listing"}],"dircolors-dag":[{"src":"screenshots/dircolors-dag-01.webp","w":2042,"h":1542,"alt":"dircolors in Kvile Dag: Kitty (Kvile Dag) · gls listing, screenshot 1","cap":"dircolors (Kvile Dag) · Kitty (Kvile Dag) · gls listing"},{"src":"screenshots/dircolors-dag-02.webp","w":2042,"h":1542,"alt":"dircolors in Kvile Dag: Kitty (Kvile Dag) · eza listing, screenshot 2","cap":"dircolors (Kvile Dag) · Kitty (Kvile Dag) · eza listing"}],"dircolors-kontrast":[{"src":"screenshots/dircolors-kontrast-01.webp","w":2042,"h":1542,"alt":"dircolors in Kvile Kontrast: Kitty (Kvile Kontrast) · gls listing, screenshot 1","cap":"dircolors (Kvile Kontrast) · Kitty (Kvile Kontrast) · gls listing"},{"src":"screenshots/dircolors-kontrast-02.webp","w":2042,"h":1542,"alt":"dircolors in Kvile Kontrast: Kitty (Kvile Kontrast) · eza listing, screenshot 2","cap":"dircolors (Kvile Kontrast) · Kitty (Kvile Kontrast) · eza listing"}],"git-natt":[{"src":"screenshots/git-natt-01.webp","w":2042,"h":1542,"alt":"git in Kvile Natt: Kitty (Kvile Natt) · git status, log and branch, screenshot 1","cap":"git (Kvile Natt) · Kitty (Kvile Natt) · git status, log and branch"},{"src":"screenshots/git-natt-02.webp","w":2042,"h":1542,"alt":"git in Kvile Natt: Kitty (Kvile Natt) · git diff, screenshot 2","cap":"git (Kvile Natt) · Kitty (Kvile Natt) · git diff"}],"git-skumring":[{"src":"screenshots/git-skumring-01.webp","w":2042,"h":1542,"alt":"git in Kvile Skumring: Kitty (Kvile Skumring) · git status, log and branch, screenshot 1","cap":"git (Kvile Skumring) · Kitty (Kvile Skumring) · git status, log and branch"},{"src":"screenshots/git-skumring-02.webp","w":2042,"h":1542,"alt":"git in Kvile Skumring: Kitty (Kvile Skumring) · git diff, screenshot 2","cap":"git (Kvile Skumring) · Kitty (Kvile Skumring) · git diff"}],"git-dag":[{"src":"screenshots/git-dag-01.webp","w":2042,"h":1542,"alt":"git in Kvile Dag: Kitty (Kvile Dag) · git status, log and branch, screenshot 1","cap":"git (Kvile Dag) · Kitty (Kvile Dag) · git status, log and branch"},{"src":"screenshots/git-dag-02.webp","w":2044,"h":1557,"alt":"git in Kvile Dag: Kitty (Kvile Dag) · git diff, screenshot 2","cap":"git (Kvile Dag) · Kitty (Kvile Dag) · git diff"}],"git-kontrast":[{"src":"screenshots/git-kontrast-01.webp","w":2042,"h":1542,"alt":"git in Kvile Kontrast: Kitty (Kvile Kontrast) · git status, log and branch, screenshot 1","cap":"git (Kvile Kontrast) · Kitty (Kvile Kontrast) · git status, log and branch"},{"src":"screenshots/git-kontrast-02.webp","w":2042,"h":1542,"alt":"git in Kvile Kontrast: Kitty (Kvile Kontrast) · git diff, screenshot 2","cap":"git (Kvile Kontrast) · Kitty (Kvile Kontrast) · git diff"}],"kitty-natt":[{"src":"screenshots/kitty-natt-01.webp","w":2042,"h":1542,"alt":"kitty in Kvile Natt: Shell session: ls, git status and git log, screenshot 1","cap":"kitty (Kvile Natt) · Shell session: ls, git status and git log"},{"src":"screenshots/kitty-natt-02.webp","w":2042,"h":1542,"alt":"kitty in Kvile Natt: Full-window tool: bat with a Swift file, screenshot 2","cap":"kitty (Kvile Natt) · Full-window tool: bat with a Swift file"}],"kitty-skumring":[{"src":"screenshots/kitty-skumring-01.webp","w":2042,"h":1542,"alt":"kitty in Kvile Skumring: Shell session: ls, git status and git log, screenshot 1","cap":"kitty (Kvile Skumring) · Shell session: ls, git status and git log"},{"src":"screenshots/kitty-skumring-02.webp","w":2044,"h":1557,"alt":"kitty in Kvile Skumring: Full-window tool: bat with a Swift file, screenshot 2","cap":"kitty (Kvile Skumring) · Full-window tool: bat with a Swift file"}],"kitty-dag":[{"src":"screenshots/kitty-dag-01.webp","w":2042,"h":1542,"alt":"kitty in Kvile Dag: Shell session: ls (Kvile Dag), git status and git log, screenshot 1","cap":"kitty (Kvile Dag) · Shell session: ls (Kvile Dag), git status and git log"},{"src":"screenshots/kitty-dag-02.webp","w":2044,"h":1557,"alt":"kitty in Kvile Dag: Full-window tool: bat with a Swift file, screenshot 2","cap":"kitty (Kvile Dag) · Full-window tool: bat with a Swift file"}],"kitty-kontrast":[{"src":"screenshots/kitty-kontrast-01.webp","w":2042,"h":1542,"alt":"kitty in Kvile Kontrast: Shell session: ls, git status and git log, screenshot 1","cap":"kitty (Kvile Kontrast) · Shell session: ls, git status and git log"},{"src":"screenshots/kitty-kontrast-02.webp","w":2042,"h":1542,"alt":"kitty in Kvile Kontrast: Full-window tool: bat with a Swift file, screenshot 2","cap":"kitty (Kvile Kontrast) · Full-window tool: bat with a Swift file"}],"visual-studio-code-natt":[{"src":"screenshots/visual-studio-code-natt-01.webp","w":2200,"h":1381,"alt":"Visual Studio Code in Kvile Natt: Rust file with project navigator and git in terminal, screenshot 1","cap":"Visual Studio Code (Kvile Natt) · Rust file with project navigator and git in terminal"},{"src":"screenshots/visual-studio-code-natt-02.webp","w":2200,"h":1381,"alt":"Visual Studio Code in Kvile Natt: TypeScript file with project navigator and git in terminal, screenshot 2","cap":"Visual Studio Code (Kvile Natt) · TypeScript file with project navigator and git in terminal"}],"visual-studio-code-skumring":[{"src":"screenshots/visual-studio-code-skumring-01.webp","w":2200,"h":1381,"alt":"Visual Studio Code in Kvile Skumring: Rust file with project navigator and git in terminal, screenshot 1","cap":"Visual Studio Code (Kvile Skumring) · Rust file with project navigator and git in terminal"},{"src":"screenshots/visual-studio-code-skumring-02.webp","w":2200,"h":1381,"alt":"Visual Studio Code in Kvile Skumring: TypeScript file with project navigator and git in terminal, screenshot 2","cap":"Visual Studio Code (Kvile Skumring) · TypeScript file with project navigator and git in terminal"}],"visual-studio-code-dag":[{"src":"screenshots/visual-studio-code-dag-01.webp","w":2200,"h":1381,"alt":"Visual Studio Code in Kvile Dag: Rust file with project navigator and git in terminal, screenshot 1","cap":"Visual Studio Code (Kvile Dag) · Rust file with project navigator and git in terminal"},{"src":"screenshots/visual-studio-code-dag-02.webp","w":2200,"h":1381,"alt":"Visual Studio Code in Kvile Dag: TypeScript file with project navigator and git in terminal, screenshot 2","cap":"Visual Studio Code (Kvile Dag) · TypeScript file with project navigator and git in terminal"}],"visual-studio-code-kontrast":[{"src":"screenshots/visual-studio-code-kontrast-01.webp","w":2200,"h":1381,"alt":"Visual Studio Code in Kvile Kontrast: Rust file with project navigator and git in terminal, screenshot 1","cap":"Visual Studio Code (Kvile Kontrast) · Rust file with project navigator and git in terminal"},{"src":"screenshots/visual-studio-code-kontrast-02.webp","w":2200,"h":1381,"alt":"Visual Studio Code in Kvile Kontrast: TypeScript file with project navigator and git in terminal, screenshot 2","cap":"Visual Studio Code (Kvile Kontrast) · TypeScript file with project navigator and git in terminal"}],"xcode-natt":[{"src":"screenshots/xcode-natt-01.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Natt: Swift file with the project navigator, screenshot 1","cap":"Xcode (Kvile Natt) · Swift file with the project navigator"},{"src":"screenshots/xcode-natt-02.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Natt: Selection and a warning in the gutter, screenshot 2","cap":"Xcode (Kvile Natt) · Selection and a warning in the gutter"},{"src":"screenshots/xcode-natt-03.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Natt: Debug console stopped at a breakpoint, screenshot 3","cap":"Xcode (Kvile Natt) · Debug console stopped at a breakpoint"}],"xcode-skumring":[{"src":"screenshots/xcode-skumring-01.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Skumring: Swift file with the project navigator, screenshot 1","cap":"Xcode (Kvile Skumring) · Swift file with the project navigator"},{"src":"screenshots/xcode-skumring-02.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Skumring: Selection and a warning in the gutter, screenshot 2","cap":"Xcode (Kvile Skumring) · Selection and a warning in the gutter"},{"src":"screenshots/xcode-skumring-03.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Skumring: Debug console stopped at a breakpoint, screenshot 3","cap":"Xcode (Kvile Skumring) · Debug console stopped at a breakpoint"}],"xcode-dag":[{"src":"screenshots/xcode-dag-01.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Dag: Swift file with the project navigator, screenshot 1","cap":"Xcode (Kvile Dag) · Swift file with the project navigator"},{"src":"screenshots/xcode-dag-02.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Dag: Selection and a warning in the gutter, screenshot 2","cap":"Xcode (Kvile Dag) · Selection and a warning in the gutter"},{"src":"screenshots/xcode-dag-03.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Dag: Debug console stopped at a breakpoint, screenshot 3","cap":"Xcode (Kvile Dag) · Debug console stopped at a breakpoint"}],"xcode-kontrast":[{"src":"screenshots/xcode-kontrast-01.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Kontrast: Swift file with the project navigator, screenshot 1","cap":"Xcode (Kvile Kontrast) · Swift file with the project navigator"},{"src":"screenshots/xcode-kontrast-02.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Kontrast: Selection and a warning in the gutter, screenshot 2","cap":"Xcode (Kvile Kontrast) · Selection and a warning in the gutter"},{"src":"screenshots/xcode-kontrast-03.webp","w":2200,"h":1398,"alt":"Xcode in Kvile Kontrast: Debug console stopped at a breakpoint, screenshot 3","cap":"Xcode (Kvile Kontrast) · Debug console stopped at a breakpoint"}],"book":[{"src":"books/page-hsl.webp","w":871,"h":1228,"alt":"Book page: HSL lightness is not perceived brightness"},{"src":"books/page-cvd.webp","w":871,"h":1228,"alt":"Book page: the eight accent colors under three kinds of color vision deficiency"},{"src":"books/page-anneal.webp","w":871,"h":1228,"alt":"Book page: closest pair of accents before and after tuning"},{"src":"books/page-code.webp","w":871,"h":1228,"alt":"Book page: one code sample in all four Kvile variants"}],"typebook":[{"src":"books/type-page-measure.webp","w":871,"h":1229,"alt":"Book page: line height and glyph width of eight open-source code fonts, measured"},{"src":"books/type-page-eight.webp","w":871,"h":1229,"alt":"Book page: one code sample in eight fonts, in Kvile Natt colors"},{"src":"books/type-page-variants.webp","w":871,"h":1229,"alt":"Book page: one font in all four Kvile variants"},{"src":"books/type-page-setup.webp","w":871,"h":1229,"alt":"Book page: the recommended font and settings for editor and terminal"}]}</script>
+<footer><div class="wrap"><span>Copyright 2026 Christoph Pilka. <a href="#books">Free e-books</a></span><span>Kvile is Norwegian for rest. Privacy-friendly stats, no cookies.</span></div></footer>
 
 <script>
 (function(){var colors={"natt":"#0d151b","skumring":"#1a232b","dag":"#f0f8ff","kontrast":"#050a0f"};var root=document.documentElement;var btns=[].slice.call(document.querySelectorAll('[data-set]'));var meta=document.querySelector('meta[name=theme-color]');
@@ -743,7 +856,7 @@ function set(t){apply(t);try{localStorage.setItem('kvile-theme',t)}catch(e){}}
 btns.forEach(function(b,i){b.addEventListener('click',function(){set(b.dataset.set)});b.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();var n=btns[(i+d+btns.length)%btns.length];set(n.dataset.set);n.focus()})});
 var lb=document.getElementById('lb'),gal={};try{gal=JSON.parse(document.getElementById('galleries').textContent)}catch(e){}
 if(lb&&lb.showModal){var cur=null,idx=0,im=lb.querySelector('img'),cp=lb.querySelector('figcaption'),opener=null;
-function show(){var g=gal[cur];if(!g)return;var it=g[idx];im.src=it.src;im.alt=it.alt;cp.textContent=it.alt+' ('+(idx+1)+' of '+g.length+')';var one=g.length<2;lb.querySelector('.prev').hidden=one;lb.querySelector('.next').hidden=one}
+function show(){var g=gal[cur];if(!g)return;var it=g[idx];im.src=it.src;im.alt=it.alt;cp.textContent=(it.cap||it.alt)+' ('+(idx+1)+' of '+g.length+')';var one=g.length<2;lb.querySelector('.prev').hidden=one;lb.querySelector('.next').hidden=one}
 function open(id,i,el){cur=id;idx=i;opener=el;show();lb.showModal();document.documentElement.style.overflow='hidden'}
 function step(d){var g=gal[cur];idx=(idx+d+g.length)%g.length;show()}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.shot,.pg');if(b)open(b.dataset.gallery,+b.dataset.i,b)});
@@ -753,23 +866,36 @@ lb.querySelector('.next').addEventListener('click',function(){step(1)});
 lb.addEventListener('click',function(e){if(e.target===lb||e.target.tagName==='FIGURE')lb.close()});
 lb.addEventListener('keydown',function(e){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)});
 lb.addEventListener('close',function(){document.documentElement.style.overflow='';if(opener)opener.focus()})}
+var pickers=[];
+[].slice.call(document.querySelectorAll('nav.chips')).forEach(function(nav){var box=nav.nextElementSibling,sec=nav.closest('.apps-sub');if(!box||!sec)return;
+var links=[].slice.call(nav.querySelectorAll('a[href^="#"]')),items={},cb=[].slice.call(sec.querySelectorAll('.cats button'));
+if(!links.length)return;[].slice.call(box.children).forEach(function(c){if(c.id)items[c.id]=c});
+function pick(id){var el=items[id];if(!el)return false;[].slice.call(box.children).forEach(function(c){c.classList.toggle('on',c===el)});links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+id?'true':'false')});return true}
+function setCat(c){cb.forEach(function(x){var on=x.dataset.cat===c;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});var first=null,cur=null;links.forEach(function(a){var show=c==='all'||a.dataset.cat===c;a.hidden=!show;if(show&&!first)first=a;if(a.getAttribute('aria-current')==='true')cur=a});if(first&&(!cur||cur.hidden))pick(first.getAttribute('href').slice(1))}
+box.classList.add('pick');
+links.forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href').slice(1);if(items[id]){e.preventDefault();pick(id);try{history.replaceState(null,'','#'+id)}catch(x){}}})});
+cb.forEach(function(x){x.addEventListener('click',function(){setCat(x.dataset.cat)})});
+pickers.push({items:items,pick:pick,setCat:setCat,more:'all'})});
+var h=decodeURIComponent(location.hash.slice(1)),hit=null;
+pickers.forEach(function(p){p.setCat('all');if(h&&p.items[h])hit=p});
+if(hit){hit.pick(h);hit.items[h].scrollIntoView()}else pickers.forEach(function(p){p.setCat(p.more)});
 var bb=document.getElementById('buybar'),hh=document.querySelector('.hero'),ee=document.getElementById('early');
 if(bb&&hh&&ee&&window.IntersectionObserver){var seen={h:true,e:false};function upd(){bb.classList.toggle('show',!seen.h&&!seen.e)}
 new IntersectionObserver(function(en){seen.h=en[0].isIntersecting;upd()}).observe(hh);new IntersectionObserver(function(en){seen.e=en[0].isIntersecting;upd()}).observe(ee)}
 apply(root.dataset.theme);requestAnimationFrame(function(){root.classList.add('ready')})})();
 </script>
 <script data-goatcounter="https://asconix.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<dialog id="reader" aria-label="Read the e-book online" data-n="60" data-dir="book/pages/">
+<dialog id="reader" aria-label="Read the e-book online" data-n="60" data-dir="books/pages/">
   <button type="button" class="rd-btn rd-x" aria-label="Close the book">&times;</button>
   <div class="rd-stage"><div id="fb"><div class="rd-load">Loading the book&hellip;</div></div></div>
-  <div class="rd-bar"><button type="button" class="rd-btn rd-prev" aria-label="Previous page">&lsaquo;</button><span class="rd-pos" aria-live="polite">1 / 60</span><button type="button" class="rd-btn rd-next" aria-label="Next page">&rsaquo;</button><span class="rd-dl"><a href="book/Kvile-Color-Theory-for-Screens.pdf" data-goatcounter-click="download-book-pdf-reader" download>PDF</a><a href="book/Kvile-Color-Theory-for-Screens.epub" data-goatcounter-click="download-book-epub-reader" download>EPUB</a></span></div>
+  <div class="rd-bar"><button type="button" class="rd-btn rd-prev" aria-label="Previous page">&lsaquo;</button><span class="rd-pos" aria-live="polite">1 / 60</span><button type="button" class="rd-btn rd-next" aria-label="Next page">&rsaquo;</button><span class="rd-dl"><a href="books/Kvile-Color-Theory-for-Screens.pdf" data-goatcounter-click="download-book-pdf-reader" download>PDF</a><a href="books/Kvile-Color-Theory-for-Screens.epub" data-goatcounter-click="download-book-epub-reader" download>EPUB</a></span></div>
 </dialog>
 <script>
 (function(){var d=document.getElementById('reader');if(!d||!d.showModal)return;var n=+d.dataset.n,dir=d.dataset.dir,fb=document.getElementById('fb'),pos=d.querySelector('.rd-pos'),flip=null,loading=false,imgs=[];
 function pad(i){return(i<10?'0':'')+i}
 function want(c){for(var i=Math.max(0,c-3);i<=Math.min(n-1,c+5);i++){var im=imgs[i];if(im&&!im.src)im.src=dir+'p-'+pad(i+1)+'.webp'}}
 function upd(c){pos.textContent=(c+1)+' / '+n;want(c)}
-function init(){if(flip||loading)return;loading=true;var s=document.createElement('script');s.src='book/page-flip.min.js';s.onload=function(){fb.innerHTML='';for(var i=0;i<n;i++){var p=document.createElement('div');p.className='rp';if(i===0||i===n-1)p.setAttribute('data-density','hard');var im=document.createElement('img');im.alt='Page '+(i+1)+' of '+n;im.draggable=false;p.appendChild(im);fb.appendChild(p);imgs.push(im)}
+function init(){if(flip||loading)return;loading=true;var s=document.createElement('script');s.src='books/page-flip.min.js';s.onload=function(){fb.innerHTML='';for(var i=0;i<n;i++){var p=document.createElement('div');p.className='rp';if(i===0||i===n-1)p.setAttribute('data-density','hard');var im=document.createElement('img');im.alt='Page '+(i+1)+' of '+n;im.draggable=false;p.appendChild(im);fb.appendChild(p);imgs.push(im)}
 var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 flip=new St.PageFlip(fb,{width:436,height:616,size:'stretch',minWidth:220,maxWidth:760,minHeight:310,maxHeight:1070,showCover:true,maxShadowOpacity:.45,flippingTime:rm?1:650,mobileScrollSupport:false,usePortrait:true,autoSize:true});
 flip.loadFromHTML(fb.querySelectorAll('.rp'));upd(0);flip.on('flip',function(e){upd(e.data)});loading=false};
